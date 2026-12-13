@@ -25,6 +25,7 @@ button,input{font:700 16px Manrope,system-ui;border-radius:14px;border:2px solid
 button{background:transparent;color:var(--text);cursor:pointer}
 button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
 button.go{background:var(--sun);border-color:var(--sun);color:#2b1d00;width:100%;margin-top:10px}
+button.alt{background:rgba(78,230,176,.12);border-color:var(--mint);color:var(--mint);width:100%;margin-top:10px}
 :focus-visible{outline:3px solid var(--mint);outline-offset:2px}
 input{width:100%;background:var(--bg);color:var(--text);text-align:center;font-size:22px}
 .card{background:var(--card);border-radius:24px;padding:22px}
@@ -36,7 +37,7 @@ li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px s
 ol{padding:0;margin:0}
 
 h3{font:600 17px Unbounded,system-ui;margin:28px 0 10px}
-.hero,.panel,.item,.stats div,.chart{background:var(--card);border-radius:20px;padding:18px}
+.hero,.panel,.item,.stats div,.chart,.ex-box{background:var(--card);border-radius:20px;padding:18px}
 .hero{border:2px solid var(--sun)}.hero p{margin:0}
 .row{display:flex;justify-content:space-between;gap:12px}.line{padding:10px 0;border-bottom:1px solid var(--line)}
 .stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stats{margin-top:10px}
@@ -44,6 +45,10 @@ h3{font:600 17px Unbounded,system-ui;margin:28px 0 10px}
 .item{display:block;width:100%;text-align:left}.item b,.item span{display:block}.item span{color:var(--mute);font-weight:500}.item .ok,.item .tag{margin-top:8px;color:var(--mint)}
 .chart{display:flex;align-items:flex-end;gap:8px}.chart div{flex:1;text-align:center}.chart i{display:block;background:var(--sun);border-radius:6px}
 .nums{display:flex;flex-wrap:wrap;gap:8px}.rule{color:var(--mint);font-weight:700}
+.ex-list{display:grid;gap:10px;margin-top:12px}
+.ex-box{background:var(--bg);border:1px solid var(--line);padding:14px;border-radius:16px}
+.ex-box b{display:block;color:var(--sun);margin-bottom:4px}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(255,201,71,.15);color:var(--sun);font-size:13px;font-weight:700;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -54,35 +59,81 @@ h3{font:600 17px Unbounded,system-ui;margin:28px 0 10px}
 </main>
 <script>
 const Q=['2566+255','8489+644','72905+54276','155+155','192658-45879','4597-256','(718+639)+6282','(6486+4259)-6282','(1083+5017)-4752','(5561-1439)+9278','55×333','321+91×91:91','40×700×250','210:35','(720×20):20','34×809-1218:(1866-24×27)','81×109+24200:(1866-41×16)','(246535-85897):1306-(1067154:4807-111)','(707×20):101','2304:48'];
+
+const TOPIC={
+ id:'natural-4-amal',
+ title:'1-mavzu. Natural sonlar ustida 4 amal',
+ topicXp:80,
+ theoryXp:20,
+ summary:'Natural sonlarni qo‘shish, ayirish, ko‘paytirish va bo‘lishda amallar tartibini to‘g‘ri bajarish asosiy qoida hisoblanadi. Har bir savolga emas, balki mavzu bo‘yicha nazariya va test yakunlanganda XP beriladi.',
+ steps:[
+  '1-qadam: Agar ifodada qavs bo‘lsa, avval qavs ichidagi amallar bajariladi.',
+  '2-qadam: Chapdan o‘ngga qarab ko‘paytirish (×) va bo‘lish (:) amallari bajariladi.',
+  '3-qadam: Oxirida chapdan o‘ngga qarab qo‘shish (+) va ayirish (−) amallari bajariladi.',
+  '4-qadam: Qulay usullardan foydalaning — masalan, 40 × 700 × 250 da avval 40 × 250 = 10 000 ni topib, keyin 700 ga ko‘paytirish oson.'
+ ],
+ examples:[
+  {
+   title:'Namuna 1: Qavsli ifoda',
+   expr:'2 + 3 × (8 − 4)',
+   steps:['Avval qavs ichi: 8 − 4 = 4','Keyin ko‘paytirish: 3 × 4 = 12','Oxirida qo‘shish: 2 + 12 = 14'],
+   ans:'14'
+  },
+  {
+   title:'Namuna 2: Ko‘paytirish, bo‘lish va qo‘shish',
+   expr:'321 + 91 × 91 : 91',
+   steps:['91 × 91 : 91 da avval 91 : 91 = 1 yoki 91 × 91 = 8281, keyin 8281 : 91 = 91','Oxirida qo‘shish: 321 + 91 = 412'],
+   ans:'412'
+  },
+  {
+   title:'Namuna 3: Qulay ko‘paytirish',
+   expr:'40 × 700 × 250',
+   steps:['Tartibni qulaylashtiramiz: (40 × 250) × 700','40 × 250 = 10 000','10 000 × 700 = 7 000 000'],
+   ans:'7000000'
+  }
+ ]
+};
+
 let db={name:'',users:{}};
 try{db=JSON.parse(localStorage.getItem('raqamix'))||db}catch(e){}
 const save=()=>{try{localStorage.setItem('raqamix',JSON.stringify(db))}catch(e){}};
-const me=()=>{const u=db.users[db.name]||(db.users[db.name]={xp:0,best:0});u.g=u.g||{};u.log=u.log||[];return u};
+const me=()=>{
+ const u=db.users[db.name]||(db.users[db.name]={xp:0,best:0,topics:{}});
+ u.g=u.g||{};u.log=u.log||[];u.topics=u.topics||{};
+ return u;
+};
 const $=id=>document.getElementById(id),box=$('app');
 const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const solve=s=>Function('return '+s.replace(/×/g,'*').replace(/:/g,'/'))();
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const bar=p=>`<div class="bar"><i style="width:${p}%"></i></div>`;
+const bar=p=>`<div class="bar"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`;
 const card=(go,t,d,extra='')=>`<button class="item" data-go="${go}"><b>${t}</b><span>${d}</span>${extra}</button>`;
-const GAMES={mul:['Ko‘paytirish jadvali','Misollar bittalab so‘raladi',()=>`${rnd(2,9)} × ${rnd(2,9)}`],
+const GAMES={
+ mul:['Ko‘paytirish jadvali','Misollar bittalab so‘raladi',()=>`${rnd(2,9)} × ${rnd(2,9)}`],
  div:['Bo‘lish ustasi','Jadval bo‘yicha bo‘lish',()=>{const a=rnd(2,9),b=rnd(2,9);return `${a*b} : ${a}`}],
  add:['Tez hisob','Qo‘shish va ayirish',()=>{const a=rnd(100,999),b=rnd(10,99);return `${a} ${rnd(0,1)?'+':'−'} ${b}`}],
- order:['Amallar tartibi','Avval qaysi amal?',()=>`${rnd(2,20)} + ${rnd(2,9)} × ${rnd(2,9)}`]};
+ order:['Amallar tartibi','Avval qaysi amal?',()=>`${rnd(2,20)} + ${rnd(2,9)} × ${rnd(2,9)}`]
+};
 const R=['a + b = b + a','a × b = b × a','(a + b) + c = a + (b + c)','a × (b + c) = a×b + a×c','a × 1 = a','a : 1 = a','Avval qavs, keyin × va :, so‘ng + va −'];
+
 function home(){
  const u=me(),lv=Math.floor(u.xp/100)+1,best=u.best,games=Object.values(u.g).reduce((s,x)=>s+x,0),n=u.log.length,avg=n?Math.round(u.log.reduce((s,x)=>s+x.p,0)/n):0;
+ const tState=u.topics[TOPIC.id]||{read:false,passed:false,xpEarned:0};
+ const topicXpTotal=tState.xpEarned||0;
  box.innerHTML=`<div class="hero"><p>Salom,</p><h2>${esc(db.name)}!</h2><div class="row"><b>${lv}-daraja</b><b>${u.xp} XP</b></div>${bar(u.xp%100)}<small>Keyingi darajagacha ${100-u.xp%100} XP</small></div>
- <div class="stats">${[[best*10,'Testlar XP'],[games,'O‘yinlar XP'],[n,'Yechilgan testlar'],[avg+'%','O‘rtacha natija']].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
- <h3>Vazifalar</h3>${card('lesson','1-test. Natural sonlar ustida 4 amal','20 ta misol, o‘tish chegarasi 60%',`<span class="${best>=12?'ok':'tag'}">${best>=12?'Topshirildi':'Ochiq'}</span>`)}
- <h3>Kurslarim</h3>${card('lesson','Matematika asoslari',(best>=12?1:0)+'/1 dars tugatildi',bar(best*5)+`<span class="tag">${best*5}%</span>`)}
- <h3>Oldingi natijalar</h3>${n?'<div class="chart">'+u.log.slice(-8).map(x=>`<div><i style="height:${x.p}px"></i><small>${x.p}%</small></div>`).join('')+'</div>':'<p class="mute">Hali test yechilmagan. 1-testdan boshlang.</p>'}
+ <div class="stats">${[[topicXpTotal,'Mavzu XP'],[games,'O‘yinlar XP'],[n,'Yechilgan testlar'],[avg+'%','O‘rtacha natija']].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+ <h3>Mavzu va vazifalar</h3>${card('lesson',TOPIC.title,`Tushuntirish + 20 ta misol · Mavzu mukofoti: ${TOPIC.topicXp} XP (o‘tish 60%)`,
+  `<span class="${tState.passed?'ok':'tag'}">${tState.passed?'Mavzu topshirildi · +'+topicXpTotal+' XP':(tState.read?'Nazariya o‘qildi · Test kutilmoqda':'Mavzuga kirish')}</span>`)}
+ <h3>Kurslarim</h3>${card('lesson','Matematika asoslari',(tState.passed?1:0)+'/1 mavzu yakunlandi',bar(tState.passed?100:(tState.read?40:best*5))+`<span class="tag">${tState.passed?100:(tState.read?40:best*5)}%</span>`)}
+ <h3>Oldingi natijalar</h3>${n?'<div class="chart">'+u.log.slice(-8).map(x=>`<div><i style="height:${x.p}px"></i><small>${x.p}%</small></div>`).join('')+'</div>':'<p class="mute">Hali test yechilmagan. 1-mavzudan boshlang.</p>'}
  <h3>Amaliy o‘yinlar</h3><p class="mute">Har o‘yindan 10 XP gacha, eng yaxshi natijangiz hisoblanadi.</p><div class="grid">${Object.entries(GAMES).map(([k,g])=>card(k,g[0],g[1],`<span class="tag">${k in u.g?'Eng yaxshi: '+u.g[k]+'/10':'Hali o‘ynalmagan'}</span>`)).join('')}</div>
  <h3>Matematika laboratoriyasi</h3><div class="grid">${card('table','Jadval trenajyori','Sonni bosib, jadvalini ko‘ring')}${card('rules','Formulalar','Barcha qoidalar')}</div>`;
 }
+
 function quiz(title,list,done){
  let i=0,score=0;
  const ask=()=>{
-  box.innerHTML=`<div class="panel"><b>${title}</b><p class="mute">${i+1}-misol, jami ${list.length} ta</p>${bar(i/list.length*100)}<div class="big">${list[i].replace(/([+\-×:])/g,' $1 ')} = ?</div><form id="f"><input id="in" inputmode="numeric" autocomplete="off" required><button class="go" id="btn">Tekshirish</button></form><p id="msg" aria-live="polite"></p></div>`;
+  box.innerHTML=`<div class="panel"><b>${title}</b><p class="mute">${i+1}-misol, jami ${list.length} ta · XP savolda emas, yakunda beriladi</p>${bar(i/list.length*100)}<div class="big">${list[i].replace(/([+\-×:])/g,' $1 ')} = ?</div><form id="f"><input id="in" inputmode="numeric" autocomplete="off" required><button class="go" id="btn">Tekshirish</button></form><p id="msg" aria-live="polite"></p></div>`;
   let checked=false;$('in').focus();
   $('f').onsubmit=e=>{e.preventDefault();
    if(checked){++i<list.length?ask():done(score);return}
@@ -93,15 +144,75 @@ function quiz(title,list,done){
  };
  ask();
 }
+
 function result(big,text){box.innerHTML=`<div class="panel"><div class="big">${big}</div><p>${text}</p><button class="go" data-go="home">Bosh sahifaga qaytish</button></div>`}
+
+function topicView(){
+ const u=me();
+ const st=u.topics[TOPIC.id]||(u.topics[TOPIC.id]={read:false,passed:false,xpEarned:0});
+ box.innerHTML=`<div class="panel">
+  <span class="pill">Mavzu mukofoti: ${TOPIC.topicXp} XP (yakunda)</span>
+  <h2>${TOPIC.title}</h2>
+  <p>${TOPIC.summary}</p>
+  <div class="ex-list">
+   <div class="ex-box">
+    <b>Asosiy qoidalar</b>
+    ${TOPIC.steps.map(s=>`<p style="margin:6px 0">${s}</p>`).join('')}
+   </div>
+   ${TOPIC.examples.map(ex=>`
+    <div class="ex-box">
+     <b>${ex.title}: ${ex.expr}</b>
+     ${ex.steps.map(stLine=>`<p class="mute" style="margin:4px 0">• ${stLine}</p>`).join('')}
+     <p class="ok" style="margin:6px 0 0">Javob: ${ex.ans}</p>
+    </div>
+   `).join('')}
+  </div>
+  <button class="alt" id="readBtn">${st.read?`Nazariya o‘qilgan (+${TOPIC.theoryXp} XP olingan)`:`Nazariyani o‘qib bo‘ldim (+${TOPIC.theoryXp} XP)`}</button>
+  <button class="go" id="s">Mavzu testini boshlash (20 ta misol)</button>
+  <button style="width:100%;margin-top:8px" data-go="home">Bosh sahifaga qaytish</button>
+ </div>`;
+
+ $('readBtn').onclick=()=>{
+  const cur=me().topics[TOPIC.id]||(me().topics[TOPIC.id]={read:false,passed:false,xpEarned:0});
+  if(!cur.read){
+   cur.read=true;
+   cur.xpEarned=(cur.xpEarned||0)+TOPIC.theoryXp;
+   me().xp+=TOPIC.theoryXp;
+   save();
+  }
+  topicView();
+ };
+
+ $('s').onclick=()=>quiz('1-mavzu testi',Q,s=>{
+  const curMe=me();
+  const curTopic=curMe.topics[TOPIC.id]||(curMe.topics[TOPIC.id]={read:false,passed:false,xpEarned:0});
+  const pct=s*5;
+  const passedNow=pct>=60;
+  let gain=0;
+  if(passedNow && !curTopic.passed){
+   curTopic.passed=true;
+   gain=TOPIC.topicXp;
+   curTopic.xpEarned=(curTopic.xpEarned||0)+gain;
+   curMe.xp+=gain;
+  }
+  curMe.best=Math.max(curMe.best,s);
+  curMe.log.push({p:pct});
+  save();
+  result(
+   pct+'%',
+   (passedNow
+     ? (gain>0 ? `Mavzu muvaffaqiyatli yakunlandi! +${gain} XP mavzu mukofoti berildi.` : 'Mavzu allaqachon yakunlangan (XP takroran berilmaydi).')
+     : '60% o‘tish balli yetmadi, tushuntirish va misollarni ko‘rib yana urinib ko‘ring.')+` Natija: ${s}/20.`
+  );
+ });
+}
+
 function go(v){
  if(!db.name){box.innerHTML='<div class="panel"><h2>Ismingizni yozing</h2><form id="f"><input id="in" maxlength="30" required><button class="go">Kirish</button></form></div>';
   $('f').onsubmit=e=>{e.preventDefault();const n=$('in').value.trim();if(n){db.name=n;me();save();go('home')}};return}
  scrollTo(0,0);
  if(v==='home')home();
- else if(v==='lesson'){box.innerHTML='<div class="panel"><h2>1-dars. Natural sonlar ustida 4 amal</h2><p>Qo‘shish, ayirish, ko‘paytirish va bo‘lish. Tartib: avval qavs ichi, keyin ko‘paytirish va bo‘lish, oxirida qo‘shish va ayirish.</p><p class="mute">Masalan: 2 + 3 × (8 − 4) = 2 + 3 × 4 = 14</p><button class="go" id="s">Testni boshlash</button></div>';
-  $('s').onclick=()=>quiz('1-test',Q,s=>{const u=me(),gain=Math.max(0,s-u.best)*10;u.xp+=gain;u.best=Math.max(u.best,s);u.log.push({p:s*5});save();result(s*5+'%',(s>=12?'Testdan o‘tdingiz!':'60% kerak, yana urinib ko‘ring.')+` ${s}/20, +${gain} XP`)})}
- else if(GAMES[v])quiz(GAMES[v][0],Array.from({length:10},GAMES[v][2]),s=>{const u=me(),gain=Math.max(0,s-(u.g[v]||0));u.xp+=gain;u.g[v]=Math.max(u.g[v]||0,s);save();result(s+'/10',`+${gain} XP`)});
+ else if(v==='lesson')topicView();
  else if(v==='table'){box.innerHTML='<div class="panel"><h2>Jadval trenajyori</h2><div class="nums">'+[2,3,4,5,6,7,8,9].map(k=>`<button data-n="${k}">${k}</button>`).join('')+'</div><div id="t"></div></div>';
   box.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{$('t').innerHTML=[1,2,3,4,5,6,7,8,9,10].map(k=>`<p>${b.dataset.n} × ${k} = ${b.dataset.n*k}</p>`).join('')})}
  else if(v==='rules')box.innerHTML='<div class="panel"><h2>Formulalar</h2>'+R.map(r=>`<p class="rule">${r}</p>`).join('')+'</div>';
