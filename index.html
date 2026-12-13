@@ -4,56 +4,226 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Raqamix — matematika kursi</title>
-<meta name="claude:search" content="Raqamix is an Uzbek-language math learning portal with a student home page showing level, XP and results, a test on the four operations, practice games, a times-table trainer, formulas and a leaderboard. Dark, colourful design.">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<meta name="description" content="Raqamix — o'zbek tilidagi zamonaviy matematika o'quv platformasi.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#161338;--card:#221e52;--line:#3b3579;--text:#f3f1ff;--mute:#aaa5d6;--sun:#ffc947;--mint:#4ee6b0;--rose:#ff7597;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+:root{
+  --bg:#120f2d;
+  --bg-glow:#1e194b;
+  --card:#1e1a48;
+  --card-2:#27225a;
+  --line:#3b347a;
+  --text:#f5f3ff;
+  --mute:#ada7da;
+  --sun:#ffc947;
+  --mint:#4ee6b0;
+  --rose:#ff7597;
+  --sky:#5ce1e6;
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:500 16px/1.5 Manrope,system-ui,sans-serif}
-main{max-width:760px;margin:auto;padding:20px 16px 48px}
-header{display:flex;justify-content:space-between;align-items:center}
-h1,h2,.big{font-family:Unbounded,system-ui,sans-serif;margin:0}
-h1{font-size:24px}h2{font-size:18px;margin-bottom:10px}
-#xp{color:var(--sun);font-weight:700}
-.ticker{overflow:hidden;margin:16px 0;border-block:2px dashed var(--line);white-space:nowrap}
-.ticker div{display:inline-block;padding:10px 0;color:var(--mint);font:600 15px Unbounded,system-ui;animation:run 22s linear infinite}
-.ticker span{margin-right:40px}
+body{
+  margin:0;
+  background:radial-gradient(circle at top center,var(--bg-glow) 0%,var(--bg) 65%);
+  background-attachment:fixed;
+  color:var(--text);
+  font:500 16px/1.55 Manrope,system-ui,sans-serif;
+  min-height:100vh;
+}
+main{max-width:780px;margin:auto;padding:20px 16px 56px}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo-badge{
+  width:36px;height:36px;border-radius:12px;
+  background:linear-gradient(135deg,var(--sun),#ff9f1c);
+  color:#231600;font:800 18px Unbounded,system-ui;
+  display:grid;place-items:center;
+  box-shadow:0 6px 18px rgba(255,201,71,.28);
+}
+h1,h2,h3,.big{font-family:Unbounded,system-ui,sans-serif;margin:0}
+h1{font-size:23px;letter-spacing:-.02em}
+h2{font-size:19px;margin-bottom:10px;line-height:1.3}
+h3{font:600 16px Unbounded,system-ui;margin:28px 0 12px;color:#e6e2ff}
+
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{
+  padding:9px 14px;font-size:14px;border-radius:12px;
+  background:rgba(255,255,255,.03);
+}
+nav button.active{
+  background:var(--text);color:var(--bg);border-color:var(--text);
+}
+
+.ticker{
+  overflow:hidden;margin:18px 0;
+  border-block:1px dashed var(--line);
+  background:rgba(255,255,255,.02);
+  border-radius:10px;
+  white-space:nowrap;
+}
+.ticker div{
+  display:inline-block;padding:10px 0;
+  color:var(--mint);font:600 14px Unbounded,system-ui;
+  animation:run 24s linear infinite;
+}
+.ticker span{margin-right:42px}
 @keyframes run{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
-nav{display:flex;gap:8px}nav button{padding:8px 10px;font-size:14px}
-button,input{font:700 16px Manrope,system-ui;border-radius:14px;border:2px solid var(--line);padding:12px 16px}
-button{background:transparent;color:var(--text);cursor:pointer}
-button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
-button.go{background:var(--sun);border-color:var(--sun);color:#2b1d00;width:100%;margin-top:10px}
-button.alt{background:rgba(78,230,176,.12);border-color:var(--mint);color:var(--mint);width:100%;margin-top:10px}
-:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
-input{width:100%;background:var(--bg);color:var(--text);text-align:center;font-size:22px}
-.card{background:var(--card);border-radius:24px;padding:22px}
-.big{font-size:clamp(20px,6vw,32px);text-align:center;margin:24px 0;overflow-wrap:anywhere}
-.bar{height:10px;background:var(--bg);border-radius:9px;margin:10px 0;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--mint);transition:width .3s}
-.ok{color:var(--mint)}.no{color:var(--rose)}.mute{color:var(--mute)}
-li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
-ol{padding:0;margin:0}
 
-h3{font:600 17px Unbounded,system-ui;margin:28px 0 10px}
-.hero,.panel,.item,.stats div,.chart,.ex-box{background:var(--card);border-radius:20px;padding:18px}
-.hero{border:2px solid var(--sun)}.hero p{margin:0}
-.row{display:flex;justify-content:space-between;gap:12px}.line{padding:10px 0;border-bottom:1px solid var(--line)}
-.stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stats{margin-top:10px}
-.stats b{display:block;font:800 24px Unbounded,system-ui;color:var(--mint)}
-.item{display:block;width:100%;text-align:left}.item b,.item span{display:block}.item span{color:var(--mute);font-weight:500}.item .ok,.item .tag{margin-top:8px;color:var(--mint)}
-.chart{display:flex;align-items:flex-end;gap:8px}.chart div{flex:1;text-align:center}.chart i{display:block;background:var(--sun);border-radius:6px}
-.nums{display:flex;flex-wrap:wrap;gap:8px}.rule{color:var(--mint);font-weight:700}
-.ex-list{display:grid;gap:10px;margin-top:12px}
-.ex-box{background:var(--bg);border:1px solid var(--line);padding:14px;border-radius:16px}
-.ex-box b{display:block;color:var(--sun);margin-bottom:4px}
-.pill{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(255,201,71,.15);color:var(--sun);font-size:13px;font-weight:700;margin-bottom:8px}
+button,input{
+  font:700 15px Manrope,system-ui;
+  border-radius:14px;
+  border:2px solid var(--line);
+  padding:12px 16px;
+  transition:transform .14s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease;
+}
+button{background:transparent;color:var(--text);cursor:pointer}
+button:hover{border-color:#5b52b3;transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+button.go{
+  background:linear-gradient(135deg,var(--sun),#ffb703);
+  border-color:var(--sun);
+  color:#2b1d00;
+  width:100%;margin-top:12px;
+  font-weight:800;
+  box-shadow:0 8px 20px rgba(255,201,71,.22);
+}
+button.go:hover{box-shadow:0 10px 24px rgba(255,201,71,.34)}
+button.alt{
+  background:rgba(78,230,176,.12);
+  border-color:var(--mint);
+  color:var(--mint);
+  width:100%;margin-top:12px;
+}
+button.ghost{
+  width:100%;margin-top:8px;
+  background:rgba(255,255,255,.03);
+}
+button.mini{
+  padding:6px 12px;font-size:13px;border-radius:10px;
+  background:rgba(255,255,255,.05);
+}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+
+input{
+  width:100%;background:var(--bg);color:var(--text);
+  text-align:center;font-size:22px;padding:14px;
+}
+input:focus{border-color:var(--mint);outline:none}
+
+.hero,.panel,.item,.stats div,.chart{
+  background:linear-gradient(180deg,var(--card-2) 0%,var(--card) 100%);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:22px;
+  padding:20px;
+  box-shadow:0 12px 30px rgba(7,5,24,.35);
+}
+.hero{
+  border:2px solid var(--sun);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-40px;top:-40px;
+  width:140px;height:140px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,201,71,.18),transparent 70%);
+  pointer-events:none;
+}
+.hero p{margin:0;color:var(--mute);font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}
+.line{padding:12px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:none}
+
+.bar{height:10px;background:var(--bg);border-radius:99px;margin:10px 0;overflow:hidden;border:1px solid rgba(255,255,255,.05)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--sky));border-radius:99px;transition:width .35s ease}
+
+.stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
+.stats{margin-top:14px}
+.stats div{padding:16px}
+.stats b{display:block;font:800 22px Unbounded,system-ui;color:var(--mint);margin-bottom:2px}
+.stats span{font-size:13px;color:var(--mute)}
+
+.item{display:block;width:100%;text-align:left;padding:18px}
+.item b{display:block;font-size:16px;margin-bottom:4px}
+.item span{display:block;color:var(--mute);font-weight:500;font-size:14px}
+.item .ok,.item .tag{margin-top:10px;font-weight:700;font-size:13px}
+.item .ok{color:var(--mint)}
+.item .tag{color:var(--sun)}
+
+.big{font-size:clamp(22px,6vw,34px);text-align:center;margin:24px 0;overflow-wrap:anywhere;color:#fff}
+.ok{color:var(--mint);font-weight:700}
+.no{color:var(--rose);font-weight:700}
+.mute{color:var(--mute)}
+
+.chart{display:flex;align-items:flex-end;gap:10px;min-height:175px;padding-top:24px}
+.chart div{flex:1;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.chart i{
+  display:block;width:100%;max-width:38px;
+  background:linear-gradient(180deg,var(--sun),#ff9f1c);
+  border-radius:8px 8px 4px 4px;
+  margin-bottom:6px;
+  box-shadow:0 4px 12px rgba(255,201,71,.2);
+}
+.chart small{font-size:12px;color:var(--mute);font-weight:700}
+
+.nums{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.nums button.on{background:var(--sun);color:#231600;border-color:var(--sun)}
+.table-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.table-cell{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-weight:700}
+.rule{
+  color:var(--mint);font-weight:700;
+  background:var(--bg);padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);margin:8px 0;
+}
+
+.ex-list{display:grid;gap:12px;margin-top:14px}
+.ex-box{
+  background:var(--bg);
+  border:1px solid var(--line);
+  padding:16px;
+  border-radius:16px;
+}
+.ex-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ex-box b{color:var(--sun);font-size:15px}
+.ex-expr{font:700 18px Unbounded,system-ui;color:#fff;margin:8px 0}
+.ex-steps{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.pill{
+  display:inline-block;padding:5px 12px;border-radius:999px;
+  background:rgba(255,201,71,.15);color:var(--sun);
+  font-size:12px;font-weight:800;margin-bottom:10px;
+}
+.rank-badge{
+  display:inline-grid;place-items:center;
+  width:26px;height:26px;border-radius:8px;
+  background:var(--bg);border:1px solid var(--line);
+  font-size:13px;font-weight:800;margin-right:8px;
+}
+.rank-1{background:var(--sun);color:#231600;border-color:var(--sun)}
+.rank-2{background:#d8dee9;color:#1b1f24;border-color:#d8dee9}
+.rank-3{background:#e09f67;color:#231405;border-color:#e09f67}
 </style>
 </head>
 <body>
 <main>
-<header><h1>Raqamix</h1><nav><button data-go="home">Bosh sahifa</button><button data-go="rank">Reyting</button></nav></header>
+<header>
+  <div class="brand">
+    <div class="logo-badge">R</div>
+    <h1>Raqamix</h1>
+  </div>
+  <nav>
+    <button data-go="home" id="nav-home">Bosh sahifa</button>
+    <button data-go="lesson" id="nav-lesson">Mavzu</button>
+    <button data-go="rank" id="nav-rank">Reyting</button>
+  </nav>
+</header>
 <div class="ticker" aria-label="Qoidalar"><div id="rules"></div></div>
 <div id="app"></div>
 </main>
@@ -65,30 +235,30 @@ const TOPIC={
  title:'1-mavzu. Natural sonlar ustida 4 amal',
  topicXp:80,
  theoryXp:20,
- summary:'Natural sonlarni qo‘shish, ayirish, ko‘paytirish va bo‘lishda amallar tartibini to‘g‘ri bajarish asosiy qoida hisoblanadi. Har bir savolga emas, balki mavzu bo‘yicha nazariya va test yakunlanganda XP beriladi.',
+ summary:'Natural sonlarni qo‘shish, ayirish, ko‘paytirish va bo‘lishda amallar tartibiga qat’iy rioya qilinadi. Har bir savolga alohida emas, balki mavzu nazariyasi va yakuniy test tugaganda XP beriladi.',
  steps:[
-  '1-qadam: Agar ifodada qavs bo‘lsa, avval qavs ichidagi amallar bajariladi.',
+  '1-qadam: Ifodada qavs bo‘lsa, eng avval qavs ichidagi amallar bajariladi.',
   '2-qadam: Chapdan o‘ngga qarab ko‘paytirish (×) va bo‘lish (:) amallari bajariladi.',
   '3-qadam: Oxirida chapdan o‘ngga qarab qo‘shish (+) va ayirish (−) amallari bajariladi.',
-  '4-qadam: Qulay usullardan foydalaning — masalan, 40 × 700 × 250 da avval 40 × 250 = 10 000 ni topib, keyin 700 ga ko‘paytirish oson.'
+  '4-qadam: Qulay hisoblash usulidan foydalaning: masalan, 40 × 250 = 10 000 yoki (720 × 20) : 20 = 720.'
  ],
  examples:[
   {
-   title:'Namuna 1: Qavsli ifoda',
+   title:'1-misol · Qavsli ifoda',
    expr:'2 + 3 × (8 − 4)',
-   steps:['Avval qavs ichi: 8 − 4 = 4','Keyin ko‘paytirish: 3 × 4 = 12','Oxirida qo‘shish: 2 + 12 = 14'],
+   steps:['Avval qavs ichini hisoblaymiz: 8 − 4 = 4','Keyin ko‘paytirish bajariladi: 3 × 4 = 12','Oxirida qo‘shamiz: 2 + 12 = 14'],
    ans:'14'
   },
   {
-   title:'Namuna 2: Ko‘paytirish, bo‘lish va qo‘shish',
+   title:'2-misol · Ko‘paytirish va bo‘lish ketma-ketligi',
    expr:'321 + 91 × 91 : 91',
-   steps:['91 × 91 : 91 da avval 91 : 91 = 1 yoki 91 × 91 = 8281, keyin 8281 : 91 = 91','Oxirida qo‘shish: 321 + 91 = 412'],
+   steps:['91 × 91 : 91 qismida 91 : 91 = 1 bo‘lgani uchun 91 × 1 = 91 qoladi','Oxirida qo‘shish bajariladi: 321 + 91 = 412'],
    ans:'412'
   },
   {
-   title:'Namuna 3: Qulay ko‘paytirish',
+   title:'3-misol · Qulay guruhlash usuli',
    expr:'40 × 700 × 250',
-   steps:['Tartibni qulaylashtiramiz: (40 × 250) × 700','40 × 250 = 10 000','10 000 × 700 = 7 000 000'],
+   steps:['Ko‘paytuvchilar o‘rnini almashtiramiz: (40 × 250) × 700','40 × 250 = 10 000','10 000 × 700 = 7 000 000'],
    ans:'7000000'
   }
  ]
@@ -108,69 +278,149 @@ const solve=s=>Function('return '+s.replace(/×/g,'*').replace(/:/g,'/'))();
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const bar=p=>`<div class="bar"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`;
 const card=(go,t,d,extra='')=>`<button class="item" data-go="${go}"><b>${t}</b><span>${d}</span>${extra}</button>`;
+
 const GAMES={
- mul:['Ko‘paytirish jadvali','Misollar bittalab so‘raladi',()=>`${rnd(2,9)} × ${rnd(2,9)}`],
+ mul:['Ko‘paytirish jadvali','10 ta tezkor misol',()=>`${rnd(2,9)} × ${rnd(2,9)}`],
  div:['Bo‘lish ustasi','Jadval bo‘yicha bo‘lish',()=>{const a=rnd(2,9),b=rnd(2,9);return `${a*b} : ${a}`}],
  add:['Tez hisob','Qo‘shish va ayirish',()=>{const a=rnd(100,999),b=rnd(10,99);return `${a} ${rnd(0,1)?'+':'−'} ${b}`}],
- order:['Amallar tartibi','Avval qaysi amal?',()=>`${rnd(2,20)} + ${rnd(2,9)} × ${rnd(2,9)}`]
+ order:['Amallar tartibi','Avval ko‘paytirish!',()=>`${rnd(2,20)} + ${rnd(2,9)} × ${rnd(2,9)}`]
 };
 const R=['a + b = b + a','a × b = b × a','(a + b) + c = a + (b + c)','a × (b + c) = a×b + a×c','a × 1 = a','a : 1 = a','Avval qavs, keyin × va :, so‘ng + va −'];
 
+function setNav(v){
+ ['home','lesson','rank'].forEach(k=>{
+  const el=$('nav-'+k);
+  if(el)el.classList.toggle('active',v===k);
+ });
+}
+
 function home(){
+ setNav('home');
  const u=me(),lv=Math.floor(u.xp/100)+1,best=u.best,games=Object.values(u.g).reduce((s,x)=>s+x,0),n=u.log.length,avg=n?Math.round(u.log.reduce((s,x)=>s+x.p,0)/n):0;
  const tState=u.topics[TOPIC.id]||{read:false,passed:false,xpEarned:0};
  const topicXpTotal=tState.xpEarned||0;
- box.innerHTML=`<div class="hero"><p>Salom,</p><h2>${esc(db.name)}!</h2><div class="row"><b>${lv}-daraja</b><b>${u.xp} XP</b></div>${bar(u.xp%100)}<small>Keyingi darajagacha ${100-u.xp%100} XP</small></div>
- <div class="stats">${[[topicXpTotal,'Mavzu XP'],[games,'O‘yinlar XP'],[n,'Yechilgan testlar'],[avg+'%','O‘rtacha natija']].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
- <h3>Mavzu va vazifalar</h3>${card('lesson',TOPIC.title,`Tushuntirish + 20 ta misol · Mavzu mukofoti: ${TOPIC.topicXp} XP (o‘tish 60%)`,
-  `<span class="${tState.passed?'ok':'tag'}">${tState.passed?'Mavzu topshirildi · +'+topicXpTotal+' XP':(tState.read?'Nazariya o‘qildi · Test kutilmoqda':'Mavzuga kirish')}</span>`)}
- <h3>Kurslarim</h3>${card('lesson','Matematika asoslari',(tState.passed?1:0)+'/1 mavzu yakunlandi',bar(tState.passed?100:(tState.read?40:best*5))+`<span class="tag">${tState.passed?100:(tState.read?40:best*5)}%</span>`)}
- <h3>Oldingi natijalar</h3>${n?'<div class="chart">'+u.log.slice(-8).map(x=>`<div><i style="height:${x.p}px"></i><small>${x.p}%</small></div>`).join('')+'</div>':'<p class="mute">Hali test yechilmagan. 1-mavzudan boshlang.</p>'}
- <h3>Amaliy o‘yinlar</h3><p class="mute">Har o‘yindan 10 XP gacha, eng yaxshi natijangiz hisoblanadi.</p><div class="grid">${Object.entries(GAMES).map(([k,g])=>card(k,g[0],g[1],`<span class="tag">${k in u.g?'Eng yaxshi: '+u.g[k]+'/10':'Hali o‘ynalmagan'}</span>`)).join('')}</div>
- <h3>Matematika laboratoriyasi</h3><div class="grid">${card('table','Jadval trenajyori','Sonni bosib, jadvalini ko‘ring')}${card('rules','Formulalar','Barcha qoidalar')}</div>`;
+ const prog=tState.passed?100:(tState.read?40:Math.min(80,best*4));
+
+ box.innerHTML=`<div class="hero">
+  <p>Xush kelibsiz,</p>
+  <h2>${esc(db.name)}!</h2>
+  <div class="row"><b>${lv}-daraja</b><b style="color:var(--sun)">${u.xp} XP</b></div>
+  ${bar(u.xp%100)}
+  <small class="mute">Keyingi darajagacha yana ${100-u.xp%100} XP kerak</small>
+ </div>
+
+ <div class="stats">${[
+  [topicXpTotal+' XP','Mavzudan olingan'],
+  [games+' XP','O‘yinlardan olingan'],
+  [n,'Urinishlar soni'],
+  [avg+'%','O‘rtacha natija']
+ ].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+
+ <h3>Mavzu va vazifalar</h3>
+ ${card('lesson',TOPIC.title,`Tushuntirish, misollar va 20 ta test · Mukofot: ${TOPIC.topicXp + TOPIC.theoryXp} XP`,
+  `<span class="${tState.passed?'ok':'tag'}">${tState.passed?'Mavzu yakunlandi · +'+topicXpTotal+' XP':(tState.read?'Nazariya o‘qildi · Testga o‘ting':'Mavzuni boshlash →')}</span>`)}
+
+ <h3>Kurs jarayoni</h3>
+ ${card('lesson','Matematika asoslari',(tState.passed?1:0)+'/1 mavzu topshirildi',bar(prog)+`<span class="tag">${prog}% bajarildi</span>`)}
+
+ <h3>Oldingi test natijalari</h3>
+ ${n?'<div class="chart">'+u.log.slice(-8).map(x=>`<div><i style="height:${Math.max(14,Math.round(x.p*1.25))}px"></i><small>${x.p}%</small></div>`).join('')+'</div>':'<p class="mute">Hali test ishlanmagan. 1-mavzuga kirib bilimingizni sinab ko‘ring.</p>'}
+
+ <h3>Amaliy o‘yinlar</h3>
+ <p class="mute" style="margin-top:-6px;margin-bottom:10px">Har bir o‘yin yakunida eng yaxshi natija uchun 10 XP gacha beriladi.</p>
+ <div class="grid">${Object.entries(GAMES).map(([k,g])=>card(k,g[0],g[1],`<span class="${k in u.g?'ok':'tag'}">${k in u.g?'Rekord: '+u.g[k]+'/10':'O‘ynash →'}</span>`)).join('')}</div>
+
+ <h3>Matematika laboratoriyasi</h3>
+ <div class="grid">
+  ${card('table','Jadval trenajyori','Karra jadvalini tez ko‘rish')}
+  ${card('rules','Formulalar','Asosiy qonun va qoidalar')}
+ </div>`;
 }
 
 function quiz(title,list,done){
+ setNav('');
  let i=0,score=0;
  const ask=()=>{
-  box.innerHTML=`<div class="panel"><b>${title}</b><p class="mute">${i+1}-misol, jami ${list.length} ta · XP savolda emas, yakunda beriladi</p>${bar(i/list.length*100)}<div class="big">${list[i].replace(/([+\-×:])/g,' $1 ')} = ?</div><form id="f"><input id="in" inputmode="numeric" autocomplete="off" required><button class="go" id="btn">Tekshirish</button></form><p id="msg" aria-live="polite"></p></div>`;
+  box.innerHTML=`<div class="panel">
+   <div class="row" style="margin-top:0"><b>${title}</b><span class="mute">${i+1} / ${list.length}</span></div>
+   ${bar(i/list.length*100)}
+   <div class="big">${list[i].replace(/([+\-×:])/g,' $1 ')} = ?</div>
+   <form id="f">
+    <input id="in" inputmode="numeric" autocomplete="off" placeholder="Javobni yozing" required>
+    <button class="go" id="btn">Tekshirish</button>
+   </form>
+   <p id="msg" aria-live="polite" style="text-align:center;margin:14px 0 4px"></p>
+   <button class="ghost" data-go="home">Chiqish</button>
+  </div>`;
   let checked=false;$('in').focus();
-  $('f').onsubmit=e=>{e.preventDefault();
+  $('f').onsubmit=e=>{
+   e.preventDefault();
    if(checked){++i<list.length?ask():done(score);return}
    const v=$('in').value.replace(/\s/g,'');if(!v)return;
-   checked=true;const c=solve(list[i].replace('−','-')),ok=Number(v)===c;if(ok)score++;
-   $('in').readOnly=true;$('btn').textContent='Keyingisi';$('msg').className=ok?'ok':'no';$('msg').textContent=ok?'To‘g‘ri!':'Xato. To‘g‘ri javob: '+c;
+   checked=true;
+   const c=solve(list[i].replace('−','-')),ok=Number(v)===c;
+   if(ok)score++;
+   $('in').readOnly=true;
+   $('btn').textContent=i+1<list.length?'Keyingi misol →':'Natijani ko‘rish';
+   $('msg').className=ok?'ok':'no';
+   $('msg').textContent=ok?'To‘g‘ri javob!':'Xato. To‘g‘ri javob: '+c;
   };
  };
  ask();
 }
 
-function result(big,text){box.innerHTML=`<div class="panel"><div class="big">${big}</div><p>${text}</p><button class="go" data-go="home">Bosh sahifaga qaytish</button></div>`}
+function result(big,text){
+ setNav('');
+ box.innerHTML=`<div class="panel" style="text-align:center">
+  <div class="big">${big}</div>
+  <p style="font-size:17px">${text}</p>
+  <button class="go" data-go="home">Bosh sahifaga qaytish</button>
+ </div>`;
+}
 
 function topicView(){
+ setNav('lesson');
  const u=me();
  const st=u.topics[TOPIC.id]||(u.topics[TOPIC.id]={read:false,passed:false,xpEarned:0});
  box.innerHTML=`<div class="panel">
-  <span class="pill">Mavzu mukofoti: ${TOPIC.topicXp} XP (yakunda)</span>
+  <span class="pill">Mavzu mukofoti: +${TOPIC.theoryXp} XP nazariya · +${TOPIC.topicXp} XP test yakunida</span>
   <h2>${TOPIC.title}</h2>
-  <p>${TOPIC.summary}</p>
+  <p class="mute">${TOPIC.summary}</p>
+
   <div class="ex-list">
    <div class="ex-box">
     <b>Asosiy qoidalar</b>
-    ${TOPIC.steps.map(s=>`<p style="margin:6px 0">${s}</p>`).join('')}
+    ${TOPIC.steps.map(s=>`<p style="margin:8px 0">${s}</p>`).join('')}
    </div>
-   ${TOPIC.examples.map(ex=>`
+
+   ${TOPIC.examples.map((ex,idx)=>`
     <div class="ex-box">
-     <b>${ex.title}: ${ex.expr}</b>
-     ${ex.steps.map(stLine=>`<p class="mute" style="margin:4px 0">• ${stLine}</p>`).join('')}
-     <p class="ok" style="margin:6px 0 0">Javob: ${ex.ans}</p>
+     <div class="ex-head">
+      <b>${ex.title}</b>
+      <button type="button" class="mini" data-toggle="ex-${idx}">Yechimni ko‘rish</button>
+     </div>
+     <div class="ex-expr">${ex.expr}</div>
+     <div class="ex-steps" id="ex-${idx}" hidden>
+      ${ex.steps.map(stLine=>`<p class="mute" style="margin:4px 0">• ${stLine}</p>`).join('')}
+      <p class="ok" style="margin:8px 0 0">Javob: ${ex.ans}</p>
+     </div>
     </div>
    `).join('')}
   </div>
-  <button class="alt" id="readBtn">${st.read?`Nazariya o‘qilgan (+${TOPIC.theoryXp} XP olingan)`:`Nazariyani o‘qib bo‘ldim (+${TOPIC.theoryXp} XP)`}</button>
+
+  <button class="alt" id="readBtn">${st.read?`✓ Nazariya o‘qilgan (+${TOPIC.theoryXp} XP olingan)`:`Nazariyani o‘qib bo‘ldim (+${TOPIC.theoryXp} XP)`}</button>
   <button class="go" id="s">Mavzu testini boshlash (20 ta misol)</button>
-  <button style="width:100%;margin-top:8px" data-go="home">Bosh sahifaga qaytish</button>
+  <button class="ghost" data-go="home">Bosh sahifaga qaytish</button>
  </div>`;
+
+ box.querySelectorAll('[data-toggle]').forEach(btn=>{
+  btn.onclick=()=>{
+   const target=$(btn.dataset.toggle);
+   const isHidden=target.hidden;
+   target.hidden=!isHidden;
+   btn.textContent=isHidden?'Yechimni yashirish':'Yechimni ko‘rish';
+  };
+ });
 
  $('readBtn').onclick=()=>{
   const cur=me().topics[TOPIC.id]||(me().topics[TOPIC.id]={read:false,passed:false,xpEarned:0});
@@ -201,24 +451,49 @@ function topicView(){
   result(
    pct+'%',
    (passedNow
-     ? (gain>0 ? `Mavzu muvaffaqiyatli yakunlandi! +${gain} XP mavzu mukofoti berildi.` : 'Mavzu allaqachon yakunlangan (XP takroran berilmaydi).')
-     : '60% o‘tish balli yetmadi, tushuntirish va misollarni ko‘rib yana urinib ko‘ring.')+` Natija: ${s}/20.`
+     ? (gain>0 ? `Tabriklaymiz! Mavzu muvaffaqiyatli yakunlandi va +${gain} XP berildi.` : 'Mavzu allaqachon yakunlangan (XP bir marta beriladi).')
+     : 'O‘tish uchun kamida 60% (12/20) kerak. Misollarni ko‘rib yana urinib ko‘ring.')+` Natija: ${s}/20.`
   );
  });
 }
 
 function go(v){
- if(!db.name){box.innerHTML='<div class="panel"><h2>Ismingizni yozing</h2><form id="f"><input id="in" maxlength="30" required><button class="go">Kirish</button></form></div>';
-  $('f').onsubmit=e=>{e.preventDefault();const n=$('in').value.trim();if(n){db.name=n;me();save();go('home')}};return}
+ if(!db.name){
+  setNav('');
+  box.innerHTML='<div class="panel"><h2>Ismingizni yozing</h2><p class="mute">Natijalaringiz va darajangiz shu qurilmada saqlanadi.</p><form id="f"><input id="in" maxlength="30" placeholder="Masalan: Feruz" required><button class="go">Kirish</button></form></div>';
+  $('f').onsubmit=e=>{e.preventDefault();const n=$('in').value.trim();if(n){db.name=n;me();save();go('home')}};
+  return;
+ }
  scrollTo(0,0);
  if(v==='home')home();
  else if(v==='lesson')topicView();
- else if(v==='table'){box.innerHTML='<div class="panel"><h2>Jadval trenajyori</h2><div class="nums">'+[2,3,4,5,6,7,8,9].map(k=>`<button data-n="${k}">${k}</button>`).join('')+'</div><div id="t"></div></div>';
-  box.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{$('t').innerHTML=[1,2,3,4,5,6,7,8,9,10].map(k=>`<p>${b.dataset.n} × ${k} = ${b.dataset.n*k}</p>`).join('')})}
- else if(v==='rules')box.innerHTML='<div class="panel"><h2>Formulalar</h2>'+R.map(r=>`<p class="rule">${r}</p>`).join('')+'</div>';
- else if(v==='rank'){box.innerHTML='<div class="panel"><h2>Reyting (shu qurilmada)</h2>'+Object.entries(db.users).sort((a,b)=>b[1].xp-a[1].xp).map(([n,u],k)=>`<div class="row line"><span>${k+1}. ${esc(n)}</span><b>${u.xp} XP</b></div>`).join('')+'<button class="go" id="s">Boshqa o‘quvchi kirishi</button></div>';
-  $('s').onclick=()=>{db.name='';save();go('home')}}
+ else if(GAMES[v])quiz(GAMES[v][0],Array.from({length:10},GAMES[v][2]),s=>{
+  const u=me(),gain=Math.max(0,s-(u.g[v]||0));
+  u.xp+=gain;u.g[v]=Math.max(u.g[v]||0,s);save();
+  result(s+'/10',gain>0?`Yangi rekord! +${gain} XP qo‘shildi.`:'O‘yin yakunlandi. Rekord yangilansa qo‘shimcha XP beriladi.');
+ });
+ else if(v==='table'){
+  setNav('');
+  box.innerHTML='<div class="panel"><h2>Jadval trenajyori</h2><p class="mute">Istalgan sonni tanlang:</p><div class="nums">'+[2,3,4,5,6,7,8,9].map(k=>`<button data-n="${k}">${k}</button>`).join('')+'</div><div id="t" class="table-grid"></div><button class="ghost" data-go="home">Bosh sahifaga qaytish</button></div>';
+  const showTable=n=>{
+   box.querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('on',x.dataset.n==n));
+   $('t').innerHTML=[1,2,3,4,5,6,7,8,9,10].map(k=>`<div class="table-cell">${n} × ${k} = <span style="color:var(--mint)">${n*k}</span></div>`).join('');
+  };
+  box.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>showTable(b.dataset.n));
+  showTable(2);
+ }
+ else if(v==='rules'){
+  setNav('');
+  box.innerHTML='<div class="panel"><h2>Formulalar va qoidalar</h2>'+R.map(r=>`<div class="rule">${r}</div>`).join('')+'<button class="ghost" data-go="home">Bosh sahifaga qaytish</button></div>';
+ }
+ else if(v==='rank'){
+  setNav('rank');
+  const list=Object.entries(db.users).sort((a,b)=>b[1].xp-a[1].xp);
+  box.innerHTML='<div class="panel"><h2>Reyting (shu qurilmada)</h2>'+list.map(([n,u],k)=>`<div class="row line"><span><span class="rank-badge rank-${k+1}">${k+1}</span>${esc(n)}</span><b style="color:var(--sun)">${u.xp} XP</b></div>`).join('')+'<button class="go" id="s">Boshqa o‘quvchi kirishi</button></div>';
+  $('s').onclick=()=>{db.name='';save();go('home')};
+ }
 }
+
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(t.dataset.go)});
 $('rules').innerHTML=[...R,...R].map(r=>`<span>${r}</span>`).join('');
 go('home');
