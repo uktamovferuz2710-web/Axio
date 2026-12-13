@@ -321,17 +321,99 @@ function showResult(title,msg){
   app.innerHTML=`<section class="panel center"><span class="eyebrow">RESULT</span><div class="big-question gold">${title}</div><p>${msg}</p><button class="btn primary full" data-action="home">Bosh sahifaga</button><button class="btn full" data-action="mistakes">Xatolarimni ko‘rish</button></section>`;
 }
 
-async function rank(){
+
+function rank(){
   setPage("rank");
-  app.innerHTML=`<section class="panel"><span class="eyebrow">GLOBAL LEADERBOARD</span><h2>AXIO reytingi</h2><p class="muted">Barcha foydalanuvchilarning umumiy internet reytingi.</p><p class="muted">Reyting yuklanmoqda...</p></section>`;
-  try{
-    const snap=await firestore.collection("users").orderBy("xp","desc").limit(50).get();
-    const arr=snap.docs.map(d=>({id:d.id,...d.data()}));
-    app.innerHTML=`<section class="panel"><span class="eyebrow">GLOBAL LEADERBOARD</span><h2>AXIO reytingi</h2><p class="muted">Internet orqali saqlangan eng yuqori 50 ta natija.</p>${arr.length?arr.map((u,i)=>`<div class="list-row"><span><span class="medal ${i<3?["one","two","three"][i]:""}">${i+1}</span>${safe(u.displayName||"AXIO o‘quvchisi")} ${u.id===currentFirebaseUser.uid?'<span class="pill">Siz</span>':""}</span><b class="gold">${Number(u.xp)||0} XP</b></div>`).join(""):"Hali reytingda foydalanuvchilar yo‘q."}<p class="note">Reyting Firestore ma’lumotlari asosida yangilanadi.</p><button class="btn full" onclick="rank()">Reytingni yangilash ↻</button></section>`;
-  }catch(error){
-    console.error(error);
-    app.innerHTML=`<section class="panel"><h2>Reytingni yuklab bo‘lmadi</h2><p class="muted">Firestore Rules va internet aloqasini tekshiring.</p><p class="note">${safe(error.message)}</p><button class="btn full" onclick="rank()">Qayta urinish</button></section>`;
+
+  // Oldingi reyting kuzatuvini to‘xtatish
+  if(window.axioRankUnsubscribe){
+    window.axioRankUnsubscribe();
+    window.axioRankUnsubscribe=null;
   }
+
+  if(!currentFirebaseUser){
+    app.innerHTML=`
+      <section class="panel">
+        <h2>Avval Google orqali kiring</h2>
+      </section>`;
+    return;
+  }
+
+  app.innerHTML=`
+    <section class="panel" id="axioLeaderboard">
+      <span class="eyebrow">GLOBAL LEADERBOARD</span>
+      <h2>AXIO reytingi</h2>
+      <p class="muted">Barcha foydalanuvchilarning umumiy internet reytingi.</p>
+      <p class="muted">Reyting yuklanmoqda...</p>
+    </section>`;
+
+  window.axioRankUnsubscribe =
+    firestore.collection("users")
+    .orderBy("xp","desc")
+    .limit(50)
+    .onSnapshot(snap=>{
+
+      // Boshqa sahifaga o'tilgan bo'lsa, uni o'zgartirmaymiz
+      if(!document.getElementById("axioLeaderboard")) return;
+
+      const arr=snap.docs.map(d=>({
+        id:d.id,
+        ...d.data()
+      }));
+
+      const rows=arr.map((u,i)=>`
+        <div class="list-row">
+          <span>
+            <span class="medal ${i<3?["one","two","three"][i]:""}">
+              ${i+1}
+            </span>
+            ${safe(u.displayName||"AXIO o‘quvchisi")}
+            ${u.id===currentFirebaseUser.uid
+              ?'<span class="pill">Siz</span>'
+              :""}
+          </span>
+          <b class="gold">${Number(u.xp)||0} XP</b>
+        </div>
+      `).join("");
+
+      document.getElementById("axioLeaderboard").innerHTML=`
+        <span class="eyebrow">GLOBAL LEADERBOARD</span>
+        <h2>AXIO reytingi 🏆</h2>
+        <p class="muted">
+          Eng yuqori 50 ta natija. Reyting avtomatik yangilanadi.
+        </p>
+
+        ${arr.length
+          ? rows
+          : '<p class="muted">Hali reytingda foydalanuvchilar yo‘q.</p>'}
+
+        <p class="note">
+          <span class="pill">LIVE</span>
+          Natijalar internet orqali avtomatik yangilanmoqda.
+        </p>
+
+        <button class="btn full" onclick="rank()">
+          Reytingni yangilash ↻
+        </button>
+      `;
+
+    },error=>{
+
+      console.error("AXIO reyting xatosi:",error);
+
+      if(!document.getElementById("axioLeaderboard")) return;
+
+      document.getElementById("axioLeaderboard").innerHTML=`
+        <h2>Reytingni yuklab bo‘lmadi</h2>
+        <p class="muted">
+          Firestore Rules yoki internet aloqasini tekshiring.
+        </p>
+        <p class="note">${safe(error.message)}</p>
+        <button class="btn full" onclick="rank()">
+          Qayta urinish
+        </button>
+      `;
+    });
 }
 
 function profile(){
