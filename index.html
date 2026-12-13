@@ -3,500 +3,650 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Raqamix — matematika kursi</title>
-<meta name="description" content="Raqamix — o'zbek tilidagi zamonaviy matematika o'quv platformasi.">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#090b12">
+<title>RAQAMIX — Premium Math Academy</title>
+<meta name="description" content="RAQAMIX — premium matematika platformasi">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#120f2d;
-  --bg-glow:#1e194b;
-  --card:#1e1a48;
-  --card-2:#27225a;
-  --line:#3b347a;
-  --text:#f5f3ff;
-  --mute:#ada7da;
-  --sun:#ffc947;
-  --mint:#4ee6b0;
-  --rose:#ff7597;
-  --sky:#5ce1e6;
-  color-scheme:dark;
-  box-sizing:border-box;
-  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:radial-gradient(circle at top center,var(--bg-glow) 0%,var(--bg) 65%);
-  background-attachment:fixed;
-  color:var(--text);
-  font:500 16px/1.55 Manrope,system-ui,sans-serif;
-  min-height:100vh;
-}
-main{max-width:780px;margin:auto;padding:20px 16px 56px}
-
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
-}
-.brand{display:flex;align-items:center;gap:10px}
-.logo-badge{
-  width:36px;height:36px;border-radius:12px;
-  background:linear-gradient(135deg,var(--sun),#ff9f1c);
-  color:#231600;font:800 18px Unbounded,system-ui;
-  display:grid;place-items:center;
-  box-shadow:0 6px 18px rgba(255,201,71,.28);
-}
-h1,h2,h3,.big{font-family:Unbounded,system-ui,sans-serif;margin:0}
-h1{font-size:23px;letter-spacing:-.02em}
-h2{font-size:19px;margin-bottom:10px;line-height:1.3}
-h3{font:600 16px Unbounded,system-ui;margin:28px 0 12px;color:#e6e2ff}
-
-nav{display:flex;gap:8px;flex-wrap:wrap}
-nav button{
-  padding:9px 14px;font-size:14px;border-radius:12px;
-  background:rgba(255,255,255,.03);
-}
-nav button.active{
-  background:var(--text);color:var(--bg);border-color:var(--text);
-}
-
-.ticker{
-  overflow:hidden;margin:18px 0;
-  border-block:1px dashed var(--line);
-  background:rgba(255,255,255,.02);
-  border-radius:10px;
-  white-space:nowrap;
-}
-.ticker div{
-  display:inline-block;padding:10px 0;
-  color:var(--mint);font:600 14px Unbounded,system-ui;
-  animation:run 24s linear infinite;
-}
-.ticker span{margin-right:42px}
-@keyframes run{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
-
-button,input{
-  font:700 15px Manrope,system-ui;
-  border-radius:14px;
-  border:2px solid var(--line);
-  padding:12px 16px;
-  transition:transform .14s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease;
-}
-button{background:transparent;color:var(--text);cursor:pointer}
-button:hover{border-color:#5b52b3;transform:translateY(-1px)}
-button:active{transform:translateY(0)}
-button.go{
-  background:linear-gradient(135deg,var(--sun),#ffb703);
-  border-color:var(--sun);
-  color:#2b1d00;
-  width:100%;margin-top:12px;
-  font-weight:800;
-  box-shadow:0 8px 20px rgba(255,201,71,.22);
-}
-button.go:hover{box-shadow:0 10px 24px rgba(255,201,71,.34)}
-button.alt{
-  background:rgba(78,230,176,.12);
-  border-color:var(--mint);
-  color:var(--mint);
-  width:100%;margin-top:12px;
-}
-button.ghost{
-  width:100%;margin-top:8px;
-  background:rgba(255,255,255,.03);
-}
-button.mini{
-  padding:6px 12px;font-size:13px;border-radius:10px;
-  background:rgba(255,255,255,.05);
-}
-:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
-
-input{
-  width:100%;background:var(--bg);color:var(--text);
-  text-align:center;font-size:22px;padding:14px;
-}
-input:focus{border-color:var(--mint);outline:none}
-
-.hero,.panel,.item,.stats div,.chart{
-  background:linear-gradient(180deg,var(--card-2) 0%,var(--card) 100%);
-  border:1px solid rgba(255,255,255,.07);
-  border-radius:22px;
-  padding:20px;
-  box-shadow:0 12px 30px rgba(7,5,24,.35);
-}
-.hero{
-  border:2px solid var(--sun);
-  position:relative;overflow:hidden;
-}
-.hero::after{
-  content:"";position:absolute;right:-40px;top:-40px;
-  width:140px;height:140px;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,201,71,.18),transparent 70%);
-  pointer-events:none;
-}
-.hero p{margin:0;color:var(--mute);font-size:14px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}
-.line{padding:12px 0;border-bottom:1px solid var(--line)}
-.line:last-child{border-bottom:none}
-
-.bar{height:10px;background:var(--bg);border-radius:99px;margin:10px 0;overflow:hidden;border:1px solid rgba(255,255,255,.05)}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--sky));border-radius:99px;transition:width .35s ease}
-
-.stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
-.stats{margin-top:14px}
-.stats div{padding:16px}
-.stats b{display:block;font:800 22px Unbounded,system-ui;color:var(--mint);margin-bottom:2px}
-.stats span{font-size:13px;color:var(--mute)}
-
-.item{display:block;width:100%;text-align:left;padding:18px}
-.item b{display:block;font-size:16px;margin-bottom:4px}
-.item span{display:block;color:var(--mute);font-weight:500;font-size:14px}
-.item .ok,.item .tag{margin-top:10px;font-weight:700;font-size:13px}
-.item .ok{color:var(--mint)}
-.item .tag{color:var(--sun)}
-
-.big{font-size:clamp(22px,6vw,34px);text-align:center;margin:24px 0;overflow-wrap:anywhere;color:#fff}
-.ok{color:var(--mint);font-weight:700}
-.no{color:var(--rose);font-weight:700}
-.mute{color:var(--mute)}
-
-.chart{display:flex;align-items:flex-end;gap:10px;min-height:175px;padding-top:24px}
-.chart div{flex:1;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
-.chart i{
-  display:block;width:100%;max-width:38px;
-  background:linear-gradient(180deg,var(--sun),#ff9f1c);
-  border-radius:8px 8px 4px 4px;
-  margin-bottom:6px;
-  box-shadow:0 4px 12px rgba(255,201,71,.2);
-}
-.chart small{font-size:12px;color:var(--mute);font-weight:700}
-
-.nums{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.nums button.on{background:var(--sun);color:#231600;border-color:var(--sun)}
-.table-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-.table-cell{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-weight:700}
-.rule{
-  color:var(--mint);font-weight:700;
-  background:var(--bg);padding:12px 14px;border-radius:12px;
-  border:1px solid var(--line);margin:8px 0;
-}
-
-.ex-list{display:grid;gap:12px;margin-top:14px}
-.ex-box{
-  background:var(--bg);
-  border:1px solid var(--line);
-  padding:16px;
-  border-radius:16px;
-}
-.ex-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.ex-box b{color:var(--sun);font-size:15px}
-.ex-expr{font:700 18px Unbounded,system-ui;color:#fff;margin:8px 0}
-.ex-steps{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
-.pill{
-  display:inline-block;padding:5px 12px;border-radius:999px;
-  background:rgba(255,201,71,.15);color:var(--sun);
-  font-size:12px;font-weight:800;margin-bottom:10px;
-}
-.rank-badge{
-  display:inline-grid;place-items:center;
-  width:26px;height:26px;border-radius:8px;
-  background:var(--bg);border:1px solid var(--line);
-  font-size:13px;font-weight:800;margin-right:8px;
-}
-.rank-1{background:var(--sun);color:#231600;border-color:var(--sun)}
-.rank-2{background:#d8dee9;color:#1b1f24;border-color:#d8dee9}
-.rank-3{background:#e09f67;color:#231405;border-color:#e09f67}
+:root{--bg:#090b12;--bg2:#101522;--panel:#121a29;--panel2:#182337;--line:rgba(224,187,100,.2);--gold:#e8c477;--gold2:#b88b3d;--goldlight:#ffe7a8;--text:#f7f3e9;--muted:#a5adba;--green:#71d6ad;--red:#ff8290;--blue:#83b9ff;--shadow:0 20px 55px rgba(0,0,0,.38)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font:500 15px/1.6 "DM Sans",Manrope,sans-serif;background:radial-gradient(ellipse at 12% -10%,rgba(184,139,61,.18),transparent 36%),radial-gradient(ellipse at 100% 20%,rgba(57,82,117,.18),transparent 38%),var(--bg)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#e8c477 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.shell{max-width:1240px;margin:auto;padding:22px 22px 70px;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:8px 0 22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#17120a;font:800 20px Unbounded;background:linear-gradient(145deg,#fff0bd,var(--gold2));box-shadow:0 8px 28px #d9ad5140,inset 0 1px 1px #fff}.brand h1{font:700 19px Unbounded;margin:0;letter-spacing:.08em}.brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:.25em;margin-top:4px}
+nav{display:flex;gap:7px;flex-wrap:wrap}nav button,.btn{border:1px solid var(--line);background:rgba(255,255,255,.025);padding:10px 14px;border-radius:12px;font-weight:700;color:var(--muted);transition:.2s}nav button:hover,.btn:hover{border-color:var(--gold);color:var(--goldlight);transform:translateY(-2px)}nav button.active{background:linear-gradient(135deg,var(--goldlight),var(--gold2));color:#17120a;border-color:transparent;box-shadow:0 7px 22px #d9ad5130}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:17px 0}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.2em;font-weight:800;text-transform:uppercase}.muted{color:var(--muted)}h1,h2,h3,h4,p{margin-top:0}h2{font:600 clamp(20px,3vw,28px) Unbounded;line-height:1.35;margin-bottom:12px}h3{font:600 15px Unbounded;color:var(--goldlight);margin:27px 0 12px}h4{margin:0 0 6px}.hero,.panel,.tile,.stat,.feature{background:linear-gradient(145deg,rgba(25,36,54,.96),rgba(14,20,32,.97));border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.hero{padding:clamp(22px,4vw,42px);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:320px;height:320px;right:-100px;top:-170px;border-radius:50%;background:radial-gradient(circle,#d9ad5125,transparent 70%);pointer-events:none}.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center}.hero h2{font-size:clamp(26px,4vw,42px);max-width:700px}.gold{color:var(--goldlight)}.hero p{color:var(--muted);max-width:650px}.hero-art{min-height:180px;border:1px solid #e8c47735;border-radius:20px;background:radial-gradient(circle at 50% 40%,#e8c47727,transparent 58%),linear-gradient(145deg,#202b3e,#111724);display:grid;place-items:center;text-align:center}.coin{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--goldlight);box-shadow:0 0 45px #e8c47755,inset 0 0 25px #e8c47725;color:var(--goldlight);font:800 36px Unbounded;background:linear-gradient(145deg,#594322,#17130d)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.primary{background:linear-gradient(135deg,var(--goldlight),var(--gold2));color:#17120a;border:0;font-weight:800;box-shadow:0 9px 25px #d9ad5130}.primary:hover{filter:brightness(1.08);transform:translateY(-2px)}.btn.full{width:100%;margin-top:10px}.btn.small{padding:7px 10px;font-size:12px}.btn.danger{border-color:#ff829055;color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0}.stat{padding:17px}.stat b{display:block;font:700 23px Unbounded;color:var(--goldlight);margin:4px 0}.stat span{color:var(--muted);font-size:12px}.tile{padding:17px;text-align:left;width:100%;transition:.2s;min-height:115px}.tile:hover,.feature:hover{transform:translateY(-3px);border-color:#e8c47775}.tile strong{display:block;color:var(--text);font-size:15px;margin:5px 0}.tile span{display:block;color:var(--muted);font-size:13px}.tile .ico{font-size:22px}.panel{padding:22px;margin:14px 0}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.bar{height:9px;background:#080d16;border-radius:30px;overflow:hidden;border:1px solid #ffffff12;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--goldlight));border-radius:30px;transition:width .3s}
+.field{width:100%;background:#090f19;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:13px 14px;margin:6px 0 12px}.field:focus{border-color:var(--gold)}.field::placeholder{color:#788392}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.rule,.example,.question,.achievement{background:#0c1320;border:1px solid #ffffff12;border-radius:15px;padding:15px;margin:10px 0}.goldtext{color:var(--gold)}.good{color:var(--green)}.bad{color:var(--red)}.pill{display:inline-block;padding:5px 10px;border-radius:30px;background:#e8c47717;color:var(--goldlight);font-size:11px;font-weight:800;border:1px solid var(--line)}
+.big-question{font:700 clamp(23px,5vw,36px) Unbounded;text-align:center;margin:24px 0;overflow-wrap:anywhere}.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.answer{padding:14px;border:1px solid var(--line);border-radius:12px;background:#0c1320;text-align:center;font-weight:800}.answer:hover{border-color:var(--gold)}.answer.selected{background:#e8c47722;border-color:var(--gold);color:var(--goldlight)}
+.chart{display:flex;align-items:flex-end;gap:9px;height:170px;padding:14px;background:#0c1320;border-radius:15px}.chart-item{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px}.chart-bar{width:min(35px,80%);background:linear-gradient(var(--goldlight),var(--gold2));border-radius:7px 7px 2px 2px;min-height:3px}.chart small{font-size:10px;color:var(--muted)}
+.table{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px}.table div{padding:10px;background:#0c1320;border:1px solid #ffffff12;border-radius:10px;text-align:center}
+.list-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid #ffffff12}.medal{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#202b3d;margin-right:8px}.medal.one{background:var(--gold);color:#17120a}.medal.two{background:#c6ced8;color:#17120a}.medal.three{background:#b87948;color:#17120a}
+.chat{height:300px;overflow:auto;background:#090f19;border:1px solid var(--line);border-radius:15px;padding:12px}.bubble{max-width:88%;padding:10px 13px;border-radius:13px;margin:8px 0;background:#1a2739}.bubble.me{margin-left:auto;background:#5b4827}.bubble small{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}
+.hidden{display:none!important}.center{text-align:center}.spacer{height:8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.note{font-size:12px;color:var(--muted);border-left:2px solid var(--gold);padding:8px 12px;background:#e8c4770a}
+footer{text-align:center;color:#707b8a;font-size:12px;padding:30px 0 0}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr}.hero-art{min-height:140px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.shell{padding:14px 12px 45px}header{align-items:flex-start}.brand h1{font-size:16px}nav{width:100%}nav button{flex:1;padding:9px 7px;font-size:12px}.grid{grid-template-columns:1fr 1fr;gap:9px}.tile{padding:13px;min-height:110px}.panel{padding:16px}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:18px}.answers{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main>
+<div class="shell">
 <header>
-  <div class="brand">
-    <div class="logo-badge">R</div>
-    <h1>Raqamix</h1>
-  </div>
-  <nav>
-    <button data-go="home" id="nav-home">Bosh sahifa</button>
-    <button data-go="lesson" id="nav-lesson">Mavzu</button>
-    <button data-go="rank" id="nav-rank">Reyting</button>
-  </nav>
+ <div class="brand"><div class="logo">R</div><div><h1>RAQAMIX</h1><small>PREMIUM MATH ACADEMY</small></div></div>
+ <nav>
+  <button data-page="home" class="active">Bosh sahifa</button>
+  <button data-page="lessons">Mavzular</button>
+  <button data-page="rank">Reyting</button>
+  <button data-page="profile">Profil</button>
+ </nav>
 </header>
-<div class="ticker" aria-label="Qoidalar"><div id="rules"></div></div>
-<div id="app"></div>
-</main>
+<div class="topline"><span class="eyebrow">YOUR MIND. YOUR POWER.</span><span id="topUser" class="pill">Mehmon</span></div>
+<main id="app" aria-live="polite"></main>
+<footer>RAQAMIX © 2026 · Bilim — eng qimmat investitsiya.</footer>
+</div>
 <script>
+"use strict";
+const $=id=>document.getElementById(id),app=$("app");
 const Q=['2566+255','8489+644','72905+54276','155+155','192658-45879','4597-256','(718+639)+6282','(6486+4259)-6282','(1083+5017)-4752','(5561-1439)+9278','55×333','321+91×91:91','40×700×250','210:35','(720×20):20','34×809-1218:(1866-24×27)','81×109+24200:(1866-41×16)','(246535-85897):1306-(1067154:4807-111)','(707×20):101','2304:48'];
-
-const TOPIC={
- id:'natural-4-amal',
- title:'1-mavzu. Natural sonlar ustida 4 amal',
- topicXp:80,
- theoryXp:20,
- summary:'Natural sonlarni qo‘shish, ayirish, ko‘paytirish va bo‘lishda amallar tartibiga qat’iy rioya qilinadi. Har bir savolga alohida emas, balki mavzu nazariyasi va yakuniy test tugaganda XP beriladi.',
- steps:[
-  '1-qadam: Ifodada qavs bo‘lsa, eng avval qavs ichidagi amallar bajariladi.',
-  '2-qadam: Chapdan o‘ngga qarab ko‘paytirish (×) va bo‘lish (:) amallari bajariladi.',
-  '3-qadam: Oxirida chapdan o‘ngga qarab qo‘shish (+) va ayirish (−) amallari bajariladi.',
-  '4-qadam: Qulay hisoblash usulidan foydalaning: masalan, 40 × 250 = 10 000 yoki (720 × 20) : 20 = 720.'
- ],
- examples:[
-  {
-   title:'1-misol · Qavsli ifoda',
-   expr:'2 + 3 × (8 − 4)',
-   steps:['Avval qavs ichini hisoblaymiz: 8 − 4 = 4','Keyin ko‘paytirish bajariladi: 3 × 4 = 12','Oxirida qo‘shamiz: 2 + 12 = 14'],
-   ans:'14'
-  },
-  {
-   title:'2-misol · Ko‘paytirish va bo‘lish ketma-ketligi',
-   expr:'321 + 91 × 91 : 91',
-   steps:['91 × 91 : 91 qismida 91 : 91 = 1 bo‘lgani uchun 91 × 1 = 91 qoladi','Oxirida qo‘shish bajariladi: 321 + 91 = 412'],
-   ans:'412'
-  },
-  {
-   title:'3-misol · Qulay guruhlash usuli',
-   expr:'40 × 700 × 250',
-   steps:['Ko‘paytuvchilar o‘rnini almashtiramiz: (40 × 250) × 700','40 × 250 = 10 000','10 000 × 700 = 7 000 000'],
-   ans:'7000000'
-  }
- ]
-};
-
-let db={name:'',users:{}};
-try{db=JSON.parse(localStorage.getItem('raqamix'))||db}catch(e){}
-const save=()=>{try{localStorage.setItem('raqamix',JSON.stringify(db))}catch(e){}};
-const me=()=>{
- const u=db.users[db.name]||(db.users[db.name]={xp:0,best:0,topics:{}});
- u.g=u.g||{};u.log=u.log||[];u.topics=u.topics||{};
- return u;
-};
-const $=id=>document.getElementById(id),box=$('app');
-const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-const solve=s=>Function('return '+s.replace(/×/g,'*').replace(/:/g,'/'))();
-const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const bar=p=>`<div class="bar"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`;
-const card=(go,t,d,extra='')=>`<button class="item" data-go="${go}"><b>${t}</b><span>${d}</span>${extra}</button>`;
-
-const GAMES={
- mul:['Ko‘paytirish jadvali','10 ta tezkor misol',()=>`${rnd(2,9)} × ${rnd(2,9)}`],
- div:['Bo‘lish ustasi','Jadval bo‘yicha bo‘lish',()=>{const a=rnd(2,9),b=rnd(2,9);return `${a*b} : ${a}`}],
- add:['Tez hisob','Qo‘shish va ayirish',()=>{const a=rnd(100,999),b=rnd(10,99);return `${a} ${rnd(0,1)?'+':'−'} ${b}`}],
- order:['Amallar tartibi','Avval ko‘paytirish!',()=>`${rnd(2,20)} + ${rnd(2,9)} × ${rnd(2,9)}`]
-};
-const R=['a + b = b + a','a × b = b × a','(a + b) + c = a + (b + c)','a × (b + c) = a×b + a×c','a × 1 = a','a : 1 = a','Avval qavs, keyin × va :, so‘ng + va −'];
-
-function setNav(v){
- ['home','lesson','rank'].forEach(k=>{
-  const el=$('nav-'+k);
-  if(el)el.classList.toggle('active',v===k);
- });
-}
-
-function home(){
- setNav('home');
- const u=me(),lv=Math.floor(u.xp/100)+1,best=u.best,games=Object.values(u.g).reduce((s,x)=>s+x,0),n=u.log.length,avg=n?Math.round(u.log.reduce((s,x)=>s+x.p,0)/n):0;
- const tState=u.topics[TOPIC.id]||{read:false,passed:false,xpEarned:0};
- const topicXpTotal=tState.xpEarned||0;
- const prog=tState.passed?100:(tState.read?40:Math.min(80,best*4));
-
- box.innerHTML=`<div class="hero">
-  <p>Xush kelibsiz,</p>
-  <h2>${esc(db.name)}!</h2>
-  <div class="row"><b>${lv}-daraja</b><b style="color:var(--sun)">${u.xp} XP</b></div>
-  ${bar(u.xp%100)}
-  <small class="mute">Keyingi darajagacha yana ${100-u.xp%100} XP kerak</small>
- </div>
-
- <div class="stats">${[
-  [topicXpTotal+' XP','Mavzudan olingan'],
-  [games+' XP','O‘yinlardan olingan'],
-  [n,'Urinishlar soni'],
-  [avg+'%','O‘rtacha natija']
- ].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
-
- <h3>Mavzu va vazifalar</h3>
- ${card('lesson',TOPIC.title,`Tushuntirish, misollar va 20 ta test · Mukofot: ${TOPIC.topicXp + TOPIC.theoryXp} XP`,
-  `<span class="${tState.passed?'ok':'tag'}">${tState.passed?'Mavzu yakunlandi · +'+topicXpTotal+' XP':(tState.read?'Nazariya o‘qildi · Testga o‘ting':'Mavzuni boshlash →')}</span>`)}
-
- <h3>Kurs jarayoni</h3>
- ${card('lesson','Matematika asoslari',(tState.passed?1:0)+'/1 mavzu topshirildi',bar(prog)+`<span class="tag">${prog}% bajarildi</span>`)}
-
- <h3>Oldingi test natijalari</h3>
- ${n?'<div class="chart">'+u.log.slice(-8).map(x=>`<div><i style="height:${Math.max(14,Math.round(x.p*1.25))}px"></i><small>${x.p}%</small></div>`).join('')+'</div>':'<p class="mute">Hali test ishlanmagan. 1-mavzuga kirib bilimingizni sinab ko‘ring.</p>'}
-
- <h3>Amaliy o‘yinlar</h3>
- <p class="mute" style="margin-top:-6px;margin-bottom:10px">Har bir o‘yin yakunida eng yaxshi natija uchun 10 XP gacha beriladi.</p>
- <div class="grid">${Object.entries(GAMES).map(([k,g])=>card(k,g[0],g[1],`<span class="${k in u.g?'ok':'tag'}">${k in u.g?'Rekord: '+u.g[k]+'/10':'O‘ynash →'}</span>`)).join('')}</div>
-
- <h3>Matematika laboratoriyasi</h3>
- <div class="grid">
-  ${card('table','Jadval trenajyori','Karra jadvalini tez ko‘rish')}
-  ${card('rules','Formulalar','Asosiy qonun va qoidalar')}
- </div>`;
-}
-
-function quiz(title,list,done){
- setNav('');
- let i=0,score=0;
- const ask=()=>{
-  box.innerHTML=`<div class="panel">
-   <div class="row" style="margin-top:0"><b>${title}</b><span class="mute">${i+1} / ${list.length}</span></div>
-   ${bar(i/list.length*100)}
-   <div class="big">${list[i].replace(/([+\-×:])/g,' $1 ')} = ?</div>
-   <form id="f">
-    <input id="in" inputmode="numeric" autocomplete="off" placeholder="Javobni yozing" required>
-    <button class="go" id="btn">Tekshirish</button>
-   </form>
-   <p id="msg" aria-live="polite" style="text-align:center;margin:14px 0 4px"></p>
-   <button class="ghost" data-go="home">Chiqish</button>
-  </div>`;
-  let checked=false;$('in').focus();
-  $('f').onsubmit=e=>{
-   e.preventDefault();
-   if(checked){++i<list.length?ask():done(score);return}
-   const v=$('in').value.replace(/\s/g,'');if(!v)return;
-   checked=true;
-   const c=solve(list[i].replace('−','-')),ok=Number(v)===c;
-   if(ok)score++;
-   $('in').readOnly=true;
-   $('btn').textContent=i+1<list.length?'Keyingi misol →':'Natijani ko‘rish';
-   $('msg').className=ok?'ok':'no';
-   $('msg').textContent=ok?'To‘g‘ri javob!':'Xato. To‘g‘ri javob: '+c;
-  };
- };
- ask();
-}
-
-function result(big,text){
- setNav('');
- box.innerHTML=`<div class="panel" style="text-align:center">
-  <div class="big">${big}</div>
-  <p style="font-size:17px">${text}</p>
-  <button class="go" data-go="home">Bosh sahifaga qaytish</button>
- </div>`;
-}
-
-function topicView(){
- setNav('lesson');
- const u=me();
- const st=u.topics[TOPIC.id]||(u.topics[TOPIC.id]={read:false,passed:false,xpEarned:0});
- box.innerHTML=`<div class="panel">
-  <span class="pill">Mavzu mukofoti: +${TOPIC.theoryXp} XP nazariya · +${TOPIC.topicXp} XP test yakunida</span>
-  <h2>${TOPIC.title}</h2>
-  <p class="mute">${TOPIC.summary}</p>
-
-  <div class="ex-list">
-   <div class="ex-box">
-    <b>Asosiy qoidalar</b>
-    ${TOPIC.steps.map(s=>`<p style="margin:8px 0">${s}</p>`).join('')}
-   </div>
-
-   ${TOPIC.examples.map((ex,idx)=>`
-    <div class="ex-box">
-     <div class="ex-head">
-      <b>${ex.title}</b>
-      <button type="button" class="mini" data-toggle="ex-${idx}">Yechimni ko‘rish</button>
-     </div>
-     <div class="ex-expr">${ex.expr}</div>
-     <div class="ex-steps" id="ex-${idx}" hidden>
-      ${ex.steps.map(stLine=>`<p class="mute" style="margin:4px 0">• ${stLine}</p>`).join('')}
-      <p class="ok" style="margin:8px 0 0">Javob: ${ex.ans}</p>
-     </div>
-    </div>
-   `).join('')}
-  </div>
-
-  <button class="alt" id="readBtn">${st.read?`✓ Nazariya o‘qilgan (+${TOPIC.theoryXp} XP olingan)`:`Nazariyani o‘qib bo‘ldim (+${TOPIC.theoryXp} XP)`}</button>
-  <button class="go" id="s">Mavzu testini boshlash (20 ta misol)</button>
-  <button class="ghost" data-go="home">Bosh sahifaga qaytish</button>
- </div>`;
-
- box.querySelectorAll('[data-toggle]').forEach(btn=>{
-  btn.onclick=()=>{
-   const target=$(btn.dataset.toggle);
-   const isHidden=target.hidden;
-   target.hidden=!isHidden;
-   btn.textContent=isHidden?'Yechimni yashirish':'Yechimni ko‘rish';
-  };
- });
-
- $('readBtn').onclick=()=>{
-  const cur=me().topics[TOPIC.id]||(me().topics[TOPIC.id]={read:false,passed:false,xpEarned:0});
-  if(!cur.read){
-   cur.read=true;
-   cur.xpEarned=(cur.xpEarned||0)+TOPIC.theoryXp;
-   me().xp+=TOPIC.theoryXp;
-   save();
-  }
-  topicView();
- };
-
- $('s').onclick=()=>quiz('1-mavzu testi',Q,s=>{
-  const curMe=me();
-  const curTopic=curMe.topics[TOPIC.id]||(curMe.topics[TOPIC.id]={read:false,passed:false,xpEarned:0});
-  const pct=s*5;
-  const passedNow=pct>=60;
-  let gain=0;
-  if(passedNow && !curTopic.passed){
-   curTopic.passed=true;
-   gain=TOPIC.topicXp;
-   curTopic.xpEarned=(curTopic.xpEarned||0)+gain;
-   curMe.xp+=gain;
-  }
-  curMe.best=Math.max(curMe.best,s);
-  curMe.log.push({p:pct});
-  save();
-  result(
-   pct+'%',
-   (passedNow
-     ? (gain>0 ? `Tabriklaymiz! Mavzu muvaffaqiyatli yakunlandi va +${gain} XP berildi.` : 'Mavzu allaqachon yakunlangan (XP bir marta beriladi).')
-     : 'O‘tish uchun kamida 60% (12/20) kerak. Misollarni ko‘rib yana urinib ko‘ring.')+` Natija: ${s}/20.`
-  );
- });
-}
-
-function go(v){
- if(!db.name){
-  setNav('');
-  box.innerHTML='<div class="panel"><h2>Ismingizni yozing</h2><p class="mute">Natijalaringiz va darajangiz shu qurilmada saqlanadi.</p><form id="f"><input id="in" maxlength="30" placeholder="Masalan: Feruz" required><button class="go">Kirish</button></form></div>';
-  $('f').onsubmit=e=>{e.preventDefault();const n=$('in').value.trim();if(n){db.name=n;me();save();go('home')}};
-  return;
- }
- scrollTo(0,0);
- if(v==='home')home();
- else if(v==='lesson')topicView();
- else if(GAMES[v])quiz(GAMES[v][0],Array.from({length:10},GAMES[v][2]),s=>{
-  const u=me(),gain=Math.max(0,s-(u.g[v]||0));
-  u.xp+=gain;u.g[v]=Math.max(u.g[v]||0,s);save();
-  result(s+'/10',gain>0?`Yangi rekord! +${gain} XP qo‘shildi.`:'O‘yin yakunlandi. Rekord yangilansa qo‘shimcha XP beriladi.');
- });
- else if(v==='table'){
-  setNav('');
-  box.innerHTML='<div class="panel"><h2>Jadval trenajyori</h2><p class="mute">Istalgan sonni tanlang:</p><div class="nums">'+[2,3,4,5,6,7,8,9].map(k=>`<button data-n="${k}">${k}</button>`).join('')+'</div><div id="t" class="table-grid"></div><button class="ghost" data-go="home">Bosh sahifaga qaytish</button></div>';
-  const showTable=n=>{
-   box.querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('on',x.dataset.n==n));
-   $('t').innerHTML=[1,2,3,4,5,6,7,8,9,10].map(k=>`<div class="table-cell">${n} × ${k} = <span style="color:var(--mint)">${n*k}</span></div>`).join('');
-  };
-  box.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>showTable(b.dataset.n));
-  showTable(2);
- }
- else if(v==='rules'){
-  setNav('');
-  box.innerHTML='<div class="panel"><h2>Formulalar va qoidalar</h2>'+R.map(r=>`<div class="rule">${r}</div>`).join('')+'<button class="ghost" data-go="home">Bosh sahifaga qaytish</button></div>';
- }
- else if(v==='rank'){
-  setNav('rank');
-  const list=Object.entries(db.users).sort((a,b)=>b[1].xp-a[1].xp);
-  box.innerHTML='<div class="panel"><h2>Reyting (shu qurilmada)</h2>'+list.map(([n,u],k)=>`<div class="row line"><span><span class="rank-badge rank-${k+1}">${k+1}</span>${esc(n)}</span><b style="color:var(--sun)">${u.xp} XP</b></div>`).join('')+'<button class="go" id="s">Boshqa o‘quvchi kirishi</button></div>';
-  $('s').onclick=()=>{db.name='';save();go('home')};
- }
-}
-
-document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(t.dataset.go)});
-$('rules').innerHTML=[...R,...R].map(r=>`<span>${r}</span>`).join('');
-go('home');
+const TOPIC={id:"natural-4-amal",title:"Natural sonlar ustida 4 amal",summary:"Natural sonlarni qo‘shish, ayirish, ko‘paytirish va bo‘lishda amallar tartibiga rioya qilinadi.",steps:["Avval qavs ichidagi amallar bajariladi.","Keyin chapdan o‘ngga ko‘paytirish va bo‘lish bajariladi.","Oxirida chapdan o‘ngga qo‘shish va ayirish bajariladi.","Qulay guruhlash va qisqartirish usullaridan foydalaning."],examples:[["Qavsli ifoda","2 + 3 × (8 − 4)",["8 − 4 = 4","3 × 4 = 12","2 + 12 = 14"],"14"],["Ko‘paytirish va bo‘lish","321 + 91 × 91 : 91",["91 × 91 : 91 = 91","321 + 91 = 412"],"412"],["Qulay guruhlash","40 × 700 × 250",["(40 × 250) × 700","10 000 × 700 = 7 000 000"],"7000000"]]};
+const GAMES={mul:["Ko‘paytirish jadvali","10 ta tezkor misol",()=>{let a=rand(2,12),b=rand(2,12);return `${a} × ${b}`}],div:["Bo‘lish ustasi","Bo‘lish amallari",()=>{let a=rand(2,12),b=rand(2,12);return `${a*b} : ${a}`}],add:["Tez hisob","Qo‘shish va ayirish",()=>{let a=rand(100,999),b=rand(10,99);return `${a} ${Math.random()>.5?"+":"−"} ${b}`}],order:["Amallar tartibi","Ifodalarni hisoblash",()=>`${rand(2,20)} + ${rand(2,9)} × ${rand(2,9)}`]};
+const FEATURES=[["calc","🧮","Ilmiy kalkulyator","Oddiy va ilmiy hisob-kitoblar"],["formulas","📚","Formula kutubxonasi","Qoidalar va formulalar"],["graph","📈","Grafik laboratoriyasi","Chiziqli funksiyani chizish"],["daily","🌟","Kun savoli","Har kunlik matematik topshiriq"],["achievements","🏆","Yutuqlar","Bajargan ishlaringiz uchun nishonlar"],["notebook","📓","Shaxsiy daftar","Eslatma va yechimlarni saqlash"],["speed","⏱️","Tezkor musobaqa","60 soniyada misollar yeching"],["stats","📊","Statistika","Natijalaringiz tahlili"],["difficulty","🎯","Qiyinlik darajasi","Osondan olimpiadagacha"],["mistakes","🧠","Xatolarim","Xato javoblarni qayta ishlash"],["geometry","📐","Geometriya laboratoriyasi","Shakllar va yuzalar"],["videos","🎬","Video darslar","Mavzular bo‘yicha video manbalar"],["streak","🔥","Kunlik seriya","Mashg‘ulot kunlaringiz"],["match","🧩","Moslashtirish o‘yini","Misol va javoblarni juftlang"],["olympiad","🥇","Olimpiada rejimi","30 savolli sinov"],["ai","✦","RAQAMIX AI ustoz","Matematik savollarga yordam"]];
+function rand(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+let db={active:"",users:{}};try{db=JSON.parse(localStorage.getItem("raqamix-premium"))||db}catch(e){}
+function save(){localStorage.setItem("raqamix-premium",JSON.stringify(db))}
+function user(){if(!db.active)return null;let u=db.users[db.active]||(db.users[db.active]={xp:0,best:0,topics:{},games:{},logs:[],mistakes:[],notes:[],achievements:[],streak:0,lastDay:"",dailyDone:"",history:[]});["topics","games","logs","mistakes","notes","achievements","history"].forEach(k=>u[k]??=[]);return u}
+function xpAdd(n){let u=user();u.xp+=n;save()}
+function level(u){return Math.floor(u.xp/100)+1}
+function progress(p){return `<div class="bar"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`}
+function tile(id,icon,title,desc){return `<button class="tile" data-action="${id}"><span class="ico">${icon}</span><strong>${title}</strong><span>${desc}</span></button>`}
+function setPage(p){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));}
+function go(p){if(!db.active){login();return}window.scrollTo(0,0);if(p==="home")home();else if(p==="lessons")lessons();else if(p==="rank")rank();else if(p==="profile")profile();else feature(p)}
+function login(){app.innerHTML=`<section class="panel center" style="max-width:520px;margin:45px auto"><div class="logo" style="margin:0 auto 18px">R</div><span class="eyebrow">WELCOME TO RAQAMIX</span><h2>Bilim sari yangi bosqich</h2><p class="muted">Ismingizni kiriting. Natijalaringiz ushbu qurilmada saqlanadi.</p><form id="loginForm"><input class="field" id="name" maxlength="30" placeholder="Ismingiz" required><button class="btn primary full">Platformaga kirish →</button></form><p class="note">Eslatma: hozircha profil shu brauzerda saqlanadi. Boshqa qurilmalar bilan sinxronlash uchun backend kerak.</p></section>`;$("loginForm").onsubmit=e=>{e.preventDefault();let n=$("name").value.trim();if(n){db.active=n;db.users[n]??={xp:0,best:0,topics:{},games:{},logs:[],mistakes:[],notes:[],achievements:[],streak:0,lastDay:"",dailyDone:"",history:[]};save();go("home")}}}
+function home(){setPage("home");let u=user(),lv=level(u),today=new Date().toISOString().slice(0,10),done=u.dailyDone===today; $("topUser").textContent=db.active+" · "+lv+"-daraja";let avg=u.logs.length?Math.round(u.logs.reduce((s,x)=>s+x.p,0)/u.logs.length):0;app.innerHTML=`
+<section class="hero"><div class="hero-grid"><div><span class="eyebrow">PREMIUM LEARNING EXPERIENCE</span><h2>Bilimingizni <span class="gold">boylikka</span> aylantiring.</h2><p>Har bir yechilgan masala — yangi imkoniyat. O‘rganing, mashq qiling, darajangizni oshiring va o‘z natijalaringizni kuzating.</p><div class="actions"><button class="btn primary" data-action="lessons">O‘qishni boshlash →</button><button class="btn" data-action="olympiad">Olimpiadaga kirish</button></div></div><div class="hero-art"><div><div class="coin">R</div><div class="eyebrow" style="margin-top:14px">KNOWLEDGE IS WEALTH</div></div></div></div></section>
+<div class="stats"><div class="stat"><span>Umumiy tajriba</span><b>${u.xp} XP</b><span>${lv}-daraja</span></div><div class="stat"><span>Eng yaxshi test</span><b>${u.best}%</b><span>Shaxsiy rekord</span></div><div class="stat"><span>Testlar</span><b>${u.logs.length}</b><span>Urinishlar</span></div><div class="stat"><span>Kunlik seriya</span><b>${u.streak} 🔥</b><span>Ketma-ket kun</span></div></div>
+<section class="panel"><div class="row"><div><span class="eyebrow">YOUR PROGRESS</span><h2>Daraja ${lv}</h2></div><span class="pill">${u.xp%100}/100 XP</span></div>${progress(u.xp%100)}<p class="muted">Keyingi darajagacha ${100-u.xp%100} XP qoldi.</p></section>
+<h3>O‘quv yo‘li</h3><div class="grid">${tile("lessons","📖","Mavzular","Nazariya, misollar va testlar")}${tile("olympiad","🥇","Olimpiada","30 ta savolli sinov")}${tile("ai","✦","AI ustoz","Masalani tushunishga yordam")}</div>
+<h3>Matematika laboratoriyasi</h3><div class="grid">${FEATURES.slice(0,8).map(x=>tile(x[0],x[1],x[2],x[3])).join("")}</div>
+<h3>Ko‘proq imkoniyatlar</h3><div class="grid">${FEATURES.slice(8).map(x=>tile(x[0],x[1],x[2],x[3])).join("")}</div>
+<h3>Tezkor o‘yinlar</h3><div class="grid">${Object.entries(GAMES).map(([k,g])=>tile("game-"+k,"🎮",g[0],g[1])).join("")}</div>`}
+function lessons(){setPage("lessons");app.innerHTML=`<div class="topline"><div><span class="eyebrow">ACADEMY</span><h2>Matematika mavzulari</h2></div><span class="pill">1 ta mavzu mavjud</span></div><div class="panel"><span class="pill">1-MAVZU · +100 XP</span><h2>${TOPIC.title}</h2><p class="muted">${TOPIC.summary}</p>${progress(user().topics[TOPIC.id]?.passed?100:0)}<div class="actions"><button class="btn primary" data-action="topic">Mavzuni ochish →</button><button class="btn" data-action="quiz-topic">Testni boshlash</button></div></div><div class="note">Keyingi mavzularni qo‘shish uchun ularning nazariyasi va savollarini kiritish mumkin.</div>`}
+function topic(){let u=user(),st=u.topics[TOPIC.id]||{read:false,passed:false};app.innerHTML=`<section class="panel"><span class="eyebrow">LESSON 01</span><h2>${TOPIC.title}</h2><p class="muted">${TOPIC.summary}</p><h3>Asosiy qoidalar</h3>${TOPIC.steps.map(x=>`<div class="rule">${x}</div>`).join("")}<h3>Namunaviy misollar</h3>${TOPIC.examples.map((x,i)=>`<div class="example"><div class="row"><b>${x[0]}</b><button class="btn small" data-toggle="${i}">Yechimni ko‘rish</button></div><div class="big-question">${x[1]}</div><div id="solution-${i}" class="hidden">${x[2].map(s=>`<p class="muted">• ${s}</p>`).join("")}<b class="good">Javob: ${x[3]}</b></div></div>`).join("")}<button class="btn full ${st.read?"":"primary"}" id="readTopic">${st.read?"✓ Nazariya o‘qilgan":"+20 XP · Nazariyani o‘qib bo‘ldim"}</button><button class="btn primary full" data-action="quiz-topic">20 ta testni boshlash</button><button class="btn full" data-action="lessons">Orqaga</button></section>`;document.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>{$("solution-"+b.dataset.toggle).classList.toggle("hidden");b.textContent=$("solution-"+b.dataset.toggle).classList.contains("hidden")?"Yechimni ko‘rish":"Yechimni yashirish"});$("readTopic").onclick=()=>{let t=user().topics[TOPIC.id]??={read:false,passed:false};if(!t.read){t.read=true;xpAdd(20)}topic()}}
+function evaluate(expr){return Function('"use strict";return ('+expr.replace(/×/g,"*").replace(/:/g,"/").replace(/−/g,"-")+')')()}
+function startQuiz(title,list,callback,opts={}){let i=0,score=0,answers=[];function draw(){let q=list[i];app.innerHTML=`<section class="panel"><div class="row"><span class="eyebrow">${title}</span><span class="pill">${i+1} / ${list.length}</span></div>${progress(i/list.length*100)}<div class="big-question">${safe(q)} = ?</div><form id="quizForm"><input class="field" id="answer" inputmode="decimal" placeholder="Javobingizni kiriting" required><button class="btn primary full">Javobni tekshirish</button></form><p id="feedback" class="center"></p><button class="btn full" data-action="home">Testdan chiqish</button></section>`;$("quizForm").onsubmit=e=>{e.preventDefault();let val=$("answer").value.trim().replace(/\s/g,""),correct=evaluate(q),ok=Number(val)===correct;if(ok)score++;else user().mistakes.unshift({q,correct:String(correct),given:val,date:new Date().toLocaleDateString()});answers.push({q,correct,ok});save();$("answer").disabled=true;$("feedback").className="center "+(ok?"good":"bad");$("feedback").textContent=ok?"To‘g‘ri javob!":"To‘g‘ri javob: "+correct;let b=e.submitter;b.textContent=i===list.length-1?"Natijani ko‘rish":"Keyingi savol →";b.onclick=()=>{i++;if(i<list.length)draw();else callback(score,answers)}}}draw()}
+function topicQuiz(){startQuiz("1-mavzu · Yakuniy test",Q,(score,answers)=>{let u=user(),pct=Math.round(score/Q.length*100),gain=0;u.best=Math.max(u.best,pct);u.logs.push({p:pct,date:new Date().toLocaleDateString()});let st=u.topics[TOPIC.id]??={read:false,passed:false};if(pct>=60&&!st.passed){st.passed=true;gain=80;xpAdd(gain)}save();showResult(pct+"%",`Natija: ${score}/${Q.length}. ${pct>=60?"Tabriklaymiz! Mavzu yakunlandi.":"O‘tish uchun kamida 60% kerak."} ${gain?"+80 XP":" "}`)})}
+function showResult(title,msg){app.innerHTML=`<section class="panel center"><span class="eyebrow">RESULT</span><div class="big-question gold">${title}</div><p>${msg}</p><button class="btn primary full" data-action="home">Bosh sahifaga</button><button class="btn full" data-action="mistakes">Xatolarimni ko‘rish</button></section>`}
+function rank(){setPage("rank");let arr=Object.entries(db.users).sort((a,b)=>b[1].xp-a[1].xp);app.innerHTML=`<section class="panel"><span class="eyebrow">LEADERBOARD</span><h2>RAQAMIX reytingi</h2><p class="muted">Ushbu brauzerda ro‘yxatdan o‘tgan profillar reytingi.</p>${arr.length?arr.map(([n,u],i)=>`<div class="list-row"><span><span class="medal ${i<3?["one","two","three"][i]:""}">${i+1}</span>${safe(n)} ${n===db.active?'<span class="pill">Siz</span>':""}</span><b class="gold">${u.xp} XP</b></div>`).join(""):"Hali natijalar yo‘q."}<p class="note">Haqiqiy internet reytingi uchun Supabase yoki boshqa umumiy backend ulanishi zarur.</p></section>`}
+function profile(){setPage("profile");let u=user();app.innerHTML=`<section class="panel"><span class="eyebrow">YOUR ACCOUNT</span><h2>${safe(db.active)}</h2><div class="stats"><div class="stat"><span>Daraja</span><b>${level(u)}</b></div><div class="stat"><span>XP</span><b>${u.xp}</b></div><div class="stat"><span>Rekord</span><b>${u.best}%</b></div><div class="stat"><span>Streak</span><b>${u.streak} 🔥</b></div></div>${progress(u.xp%100)}<p class="muted">Keyingi darajaga ${100-u.xp%100} XP qoldi.</p><button class="btn full" data-action="achievements">Yutuqlarim</button><button class="btn full" data-action="stats">Statistika</button><button class="btn danger full" id="switchUser">Boshqa profilga kirish</button></section>`;$("switchUser").onclick=()=>{db.active="";save();login()}}
+function feature(id){let u=user();if(id.startsWith("game-")){let key=id.slice(5),g=GAMES[key];startQuiz(g[0],Array.from({length:10},g[2]),(s)=>{let old=u.games[key]||0,gain=Math.max(0,s-old);u.games[key]=Math.max(old,s);xpAdd(gain);showResult(s+"/10",gain?`Yangi rekord! +${gain} XP.`:"O‘yin yakunlandi. Rekord yangilansa XP beriladi.")});return}
+switch(id){
+case"calc":app.innerHTML=`<section class="panel"><span class="eyebrow">CALCULATOR</span><h2>Ilmiy kalkulyator</h2><input class="field" id="calcInput" placeholder="Masalan: (25+5)*4" /><div class="grid">${["7","8","9","÷","4","5","6","×","1","2","3","−","0",".","+","(" ,")","√","x²","="].map(k=>`<button class="btn" data-key="${k}">${k}</button>`).join("")}</div><h3 id="calcResult" class="gold">Natija shu yerda chiqadi</h3><p class="note">Hisoblash uchun ifodani kiriting. Ildiz va daraja tugmalari alohida qo‘llanadi.</p></section>`;document.querySelectorAll("[data-key]").forEach(b=>b.onclick=()=>{let k=b.dataset.key,inp=$("calcInput");if(k==="="){try{$("calcResult").textContent="= "+evaluate(inp.value)}catch(e){$("calcResult").textContent="Ifodani tekshiring"}}else if(k==="√"){try{$("calcResult").textContent="√ = "+Math.sqrt(evaluate(inp.value))}catch(e){$("calcResult").textContent="Ifodani tekshiring"}}else if(k==="x²"){inp.value="("+inp.value+")^2";$("calcResult").textContent="Daraja uchun ^ o‘rniga x² natija tugmasidan foydalanmang; ifodaga * orqali ko‘paytirish kiriting."}else inp.value+=k==="÷"?":":k==="×"?"×":k});break;
+case"formulas":app.innerHTML=`<section class="panel"><span class="eyebrow">REFERENCE</span><h2>Formula kutubxonasi</h2>${["a + b = b + a","a × b = b × a","(a+b)+c = a+(b+c)","a×(b+c)=a×b+a×c","a×1=a","a:1=a","S = a × b (to‘g‘ri to‘rtburchak)","P = 2(a+b)","S = a² (kvadrat)","P = 4a","S = (a×h):2 (uchburchak)","C = 2πr (aylana uzunligi)","S = πr² (doira yuzi)","Avval qavs, keyin × va :, so‘ng + va −"].map(x=>`<div class="rule">${x}</div>`).join("")}</section>`;break;
+case"graph":app.innerHTML=`<section class="panel"><span class="eyebrow">GRAPH LAB</span><h2>Chiziqli funksiya grafigi</h2><p class="muted">y = ax + b ko‘rinishidagi funksiyani kiriting.</p><div class="two"><label>a<input class="field" id="ga" type="number" value="2"></label><label>b<input class="field" id="gb" type="number" value="1"></label></div><button class="btn primary full" id="drawGraph">Grafik chizish</button><canvas id="graphCanvas" width="700" height="360" style="width:100%;margin-top:16px;background:#09111d;border:1px solid var(--line);border-radius:14px"></canvas></section>`;$("drawGraph").onclick=drawGraph;drawGraph();break;
+case"daily":{let today=new Date().toISOString().slice(0,10),a=rand(12,90),b=rand(11,80),op=["+","−","×"][rand(0,2)],ans=op==="+"?a+b:op==="−"?a-b:a*b;app.innerHTML=`<section class="panel"><span class="eyebrow">DAILY CHALLENGE</span><h2>Kun savoli</h2><div class="big-question">${a} ${op} ${b} = ?</div><p class="muted center">Bugungi savol. To‘g‘ri javob uchun +5 XP.</p><input class="field" id="dailyAnswer" placeholder="Javob"><button class="btn primary full" id="dailyCheck" ${u.dailyDone===today?"disabled":""}>${u.dailyDone===today?"Bugungi savol bajarilgan":"Tekshirish"}</button><p id="dailyMsg"></p></section>`;$("dailyCheck").onclick=()=>{let ok=Number($("dailyAnswer").value)===ans;$("dailyMsg").textContent=ok?"Ajoyib! +5 XP":"Javob noto‘g‘ri. Yana urinib ko‘ring.";if(ok){u.dailyDone=today;xpAdd(5);$("dailyCheck").disabled=true}};break}
+case"achievements":{let checks=[["Birinchi qadam",u.logs.length>=1],["Bilimdon",u.xp>=100],["Ustoz shogirdi",u.topics[TOPIC.id]?.passed],["O‘yinchi",Object.keys(u.games).length>=1],["Marafonchi",u.streak>=3],["Tirishqoq",u.logs.length>=5]];app.innerHTML=`<section class="panel"><span class="eyebrow">ACHIEVEMENTS</span><h2>Yutuqlar</h2>${checks.map(c=>`<div class="achievement"><div class="row"><b>${c[1]?"🏆":"🔒"} ${c[0]}</b><span class="pill">${c[1]?"Ochildi":"Hali yopiq"}</span></div></div>`).join("")}</section>`;break}
+case"notebook":app.innerHTML=`<section class="panel"><span class="eyebrow">MY NOTES</span><h2>Shaxsiy daftar</h2><textarea class="field" id="noteText" rows="4" placeholder="Formula yoki yechimingizni yozing..."></textarea><button class="btn primary full" id="saveNote">Daftarga saqlash</button><div id="notes">${u.notes.map((n,i)=>`<div class="rule">${safe(n)} <button class="btn small" data-delnote="${i}">O‘chirish</button></div>`).join("")}</div></section>`;$("saveNote").onclick=()=>{let v=$("noteText").value.trim();if(v){u.notes.unshift(v);save();feature(id)}};document.querySelectorAll("[data-delnote]").forEach(b=>b.onclick=()=>{u.notes.splice(+b.dataset.delnote,1);save();feature(id)});break;
+case"speed":{let end=Date.now()+60000,score=0,a,b;function next(){a=rand(2,30);b=rand(2,20);app.innerHTML=`<section class="panel center"><span class="eyebrow">60 SECOND CHALLENGE</span><h2>Tezkor musobaqa</h2><div class="big-question">${a} × ${b}</div><div class="pill" id="timer">60 soniya</div><input class="field" id="speedAnswer" placeholder="Javob"><button class="btn primary full" id="speedSubmit">Tekshirish</button><p class="gold">To‘g‘ri javoblar: ${score}</p></section>`;$("speedSubmit").onclick=()=>{if(Date.now()>=end){finish();return}if(Number($("speedAnswer").value)===a*b)score++;if(Date.now()>=end)finish();else next()}}function finish(){let gain=Math.min(10,score);xpAdd(gain);showResult(score+" ta to‘g‘ri",`Musobaqa yakunlandi. +${gain} XP.`)}next();let timer=setInterval(()=>{let left=Math.max(0,Math.ceil((end-Date.now())/1000));let t=$("timer");if(t)t.textContent=left+" soniya";if(left<=0){clearInterval(timer);finish()}},250);break}
+case"stats":{let logs=u.logs.slice(-12);app.innerHTML=`<section class="panel"><span class="eyebrow">ANALYTICS</span><h2>O‘quv statistikasi</h2><div class="stats"><div class="stat"><span>Testlar</span><b>${u.logs.length}</b></div><div class="stat"><span>O‘rtacha</span><b>${u.logs.length?Math.round(u.logs.reduce((s,x)=>s+x.p,0)/u.logs.length):0}%</b></div><div class="stat"><span>Xatolar</span><b>${u.mistakes.length}</b></div><div class="stat"><span>XP</span><b>${u.xp}</b></div></div><div class="chart">${logs.map(x=>`<div class="chart-item"><div class="chart-bar" style="height:${Math.max(4,x.p)}%"></div><small>${x.p}%</small></div>`).join("")||"Hozircha ma’lumot yo‘q"}</div></section>`;break}
+case"difficulty":app.innerHTML=`<section class="panel"><span class="eyebrow">LEVEL SELECT</span><h2>Qiyinlik darajasi</h2><div class="grid">${[["Oson", "2 xonali sonlar"],["O‘rta","Ko‘p amalli ifodalar"],["Qiyin","Murakkab hisoblash"],["Olimpiada","Mantiqiy masalalar"]].map((x,i)=>tile("difficulty-"+i,"🎯",x[0],x[1])).join("")}</div></section>`;break;
+case"mistakes":app.innerHTML=`<section class="panel"><span class="eyebrow">REVIEW</span><h2>Xatolarim</h2>${u.mistakes.length?u.mistakes.slice(0,50).map((x,i)=>`<div class="rule"><b>${safe(x.q)}</b><p class="muted">Sizning javobingiz: ${safe(x.given)} · To‘g‘ri javob: <span class="good">${safe(x.correct)}</span></p><small>${safe(x.date)}</small></div>`).join(""):"Hozircha xatolar yo‘q. Zo‘r!"}<button class="btn full" id="clearMistakes">Xatolar ro‘yxatini tozalash</button></section>`;$("clearMistakes").onclick=()=>{u.mistakes=[];save();feature(id)};break;
+case"geometry":app.innerHTML=`<section class="panel"><span class="eyebrow">GEOMETRY LAB</span><h2>Geometriya laboratoriyasi</h2><div class="two"><label>Tomon a<input class="field" id="sideA" type="number" value="5"></label><label>Tomon b<input class="field" id="sideB" type="number" value="8"></label></div><button class="btn primary full" id="geoCalc">Hisoblash</button><div id="geoOut" class="rule">To‘g‘ri to‘rtburchak yuzi va perimetri shu yerda chiqadi.</div><svg viewBox="0 0 320 170" width="100%" role="img" aria-label="To‘g‘ri to‘rtburchak"><rect x="65" y="25" width="190" height="105" rx="5" fill="#e8c47720" stroke="#e8c477" stroke-width="3"/><text x="160" y="84" fill="#ffe7a8" text-anchor="middle">a × b</text></svg></section>`;$("geoCalc").onclick=()=>{let a=Number($("sideA").value),b=Number($("sideB").value);$("geoOut").textContent=`Yuza: ${a*b} · Perimetr: ${2*(a+b)}`};break;
+case"videos":app.innerHTML=`<section class="panel"><span class="eyebrow">VIDEO LESSONS</span><h2>Video darslar</h2><p class="muted">Bu bo‘limga o‘qituvchi tanlagan ishonchli videodarslar havolalarini joylashtirish mumkin.</p><div class="rule"><b>Natural sonlar ustida 4 amal</b><p class="muted">Hozircha video manbasi biriktirilmagan.</p></div><div class="note">Video URL manzillari berilsa, ularni shu bo‘limga joylashtirish mumkin.</div></section>`;break;
+case"streak":{let today=new Date().toISOString().slice(0,10);app.innerHTML=`<section class="panel"><span class="eyebrow">DAILY STREAK</span><h2>Kunlik seriya 🔥</h2><div class="big-question">${u.streak} kun</div><p class="muted">Ketma-ket o‘qish kunlari. Bugun mashg‘ulotni belgilash uchun tugmani bosing.</p><button class="btn primary full" id="markDay" ${u.lastDay===today?"disabled":""}>${u.lastDay===today?"Bugungi mashg‘ulot belgilangan":"Bugun shug‘ullandim"}</button></section>`;$("markDay").onclick=()=>{let last=u.lastDay?new Date(u.lastDay):null,now=new Date(today);let diff=last?Math.round((now-last)/86400000):0;u.streak=diff===1?u.streak+1:1;u.lastDay=today;save();feature(id)};break}
+case"match":{let pairs=[["2×8","16"],["9×7","63"],["12×4","48"],["81:9","9"]];let shuffled=[...pairs].sort(()=>Math.random()-.5);app.innerHTML=`<section class="panel"><span class="eyebrow">MATCH GAME</span><h2>Misol va javobni moslang</h2><p class="muted">Har bir misolning javobini tanlang.</p>${shuffled.map((p,i)=>`<div class="list-row"><b>${p[0]}</b><select class="field" style="max-width:130px;margin:0" data-match="${i}"><option value="">Tanlang</option>${pairs.map(x=>`<option>${x[1]}</option>`).join("")}</select></div>`).join("")}<button class="btn primary full" id="checkMatch">Tekshirish</button><p id="matchResult"></p></section>`;$("checkMatch").onclick=()=>{let score=0;document.querySelectorAll("[data-match]").forEach(s=>{if(s.value===shuffled[+s.dataset.match][1])score++});$("matchResult").textContent=`${score}/4 ta to‘g‘ri`;if(score===4)xpAdd(5)};break}
+case"olympiad":{let qs=Array.from({length:30},()=>{let a=rand(10,99),b=rand(2,12),op=["+","−","×"][rand(0,2)];return `${a} ${op} ${b}`});startQuiz("RAQAMIX OLIMPIADA · 30 savol",qs,(s)=>{let pct=Math.round(s/30*100);user().logs.push({p:pct,date:new Date().toLocaleDateString()});if(pct>=60)xpAdd(20);save();showResult(pct+"%",`Olimpiada natijasi: ${s}/30. ${pct>=60?"Muvaffaqiyatli! +20 XP.":"Yana mashq qiling."}<br><button class="btn primary full" onclick="window.print()">Sertifikat / natijani chop etish</button>`) });break}
+case"ai":app.innerHTML=`<section class="panel"><span class="eyebrow">RAQAMIX INTELLIGENCE</span><h2>AI ustoz</h2><p class="muted">Matematik savol yoki misolingizni yozing. Hozirgi versiya tayyor qoidalar asosida tushuntiradi; haqiqiy generativ AI uchun API ulash kerak.</p><div class="chat" id="chat"><div class="bubble"><small>RAQAMIX USTOZ</small>Salom! Misolingizni yuboring. Masalan: 25 × 4 yoki “amallar tartibini tushuntir”.</div></div><form id="chatForm" class="actions"><input class="field" id="chatInput" style="flex:1;margin:0" placeholder="Savolingiz..." required><button class="btn primary">Yuborish</button></form></section>`;$("chatForm").onsubmit=e=>{e.preventDefault();let q=$("chatInput").value.trim(),chat=$("chat");chat.innerHTML+=`<div class="bubble me"><small>SIZ</small>${safe(q)}</div>`;let reply=aiAnswer(q);chat.innerHTML+=`<div class="bubble"><small>RAQAMIX USTOZ</small>${safe(reply)}</div>`;$("chatInput").value="";chat.scrollTop=chat.scrollHeight};break;
+default:if(id.startsWith("difficulty-")){let d=+id.slice(-1),ranges=[[2,20],[20,100],[100,999],[10,99]],r=ranges[d];let list=Array.from({length:10},()=>{let a=rand(...r),b=rand(...r);return d===3?`${a} × ${b}`:`${a} + ${b}`});startQuiz(["Oson","O‘rta","Qiyin","Olimpiada"][d],list,s=>showResult(s+"/10",`Natija: ${s}/10`));}else topic();}}
+function aiAnswer(q){let s=q.toLowerCase();if(s.includes("amallar tartib"))return "Amallar tartibi: 1) qavs ichidagi amallar; 2) ko‘paytirish va bo‘lish chapdan o‘ngga; 3) qo‘shish va ayirish chapdan o‘ngga. Masalan, 2 + 3 × 4 = 14.";try{if(/^[0-9+\-−×:().\s]+$/.test(q)){let ans=evaluate(q);return `Ifoda qiymati: ${ans}. Avval qavslarni, so‘ng ko‘paytirish/bo‘lishni, oxirida qo‘shish/ayirishni bajaring.`}}catch(e){}if(s.includes("ildiz"))return "Kvadrat ildiz — kvadrati berilgan songa teng bo‘lgan nomanfiy son. Masalan, √25 = 5, chunki 5×5=25.";if(s.includes("foiz"))return "Foiz — sonning yuzdan bir ulushi. Masalan, 200 ning 10 foizi: 200×10:100 = 20.";return "Savolingizni aniqroq yozing yoki misol yuboring. Men amallar tartibi, ko‘paytirish, bo‘lish, foiz va kvadrat ildiz bo‘yicha yordam bera olaman."}
+function drawGraph(){let c=$("graphCanvas");if(!c)return;let ctx=c.getContext("2d"),a=Number($("ga").value)||0,b=Number($("gb").value)||0,w=c.width,h=c.height,ox=w/2,oy=h/2,scale=24;ctx.clearRect(0,0,w,h);ctx.strokeStyle="#29384c";ctx.lineWidth=1;for(let x=0;x<w;x+=scale){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=0;y<h;y+=scale){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}ctx.strokeStyle="#e8c477";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,oy);ctx.lineTo(w,oy);ctx.moveTo(ox,0);ctx.lineTo(ox,h);ctx.stroke();ctx.strokeStyle="#ffe7a8";ctx.lineWidth=3;ctx.beginPath();for(let px=0;px<=w;px++){let x=(px-ox)/scale,y=a*x+b,py=oy-y*scale;if(px===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.stroke()}
+document.addEventListener("click",e=>{let b=e.target.closest("[data-action]");if(!b)return;let id=b.dataset.action;if(id==="lessons")go("lessons");else if(id==="topic")topic();else if(id==="quiz-topic")topicQuiz();else if(id==="home")go("home");else if(id==="rank")go("rank");else if(id==="profile")go("profile");else feature(id)});
+document.querySelectorAll("nav [data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));
+if(!db.active)login();else go("home");
 </script>
+  
+<script>
+/* =========================================
+   RAQAMIX — MAGIC SWAMP TEACHER
+   Mavjud funksiyalarni saqlaydigan qo'shimcha
+========================================= */
+
+const swampStyle = document.createElement("style");
+swampStyle.textContent = `
+:root {
+  --bg:#071b13;
+  --bg2:#0b281b;
+  --panel:#123c29;
+  --panel2:#195238;
+  --line:rgba(133,231,153,.25);
+  --gold:#b6e77a;
+  --gold2:#6eaa43;
+  --goldlight:#e0ffc0;
+  --text:#f0ffe9;
+  --muted:#b0cdb0;
+  --green:#8df0a0;
+  --red:#ff9292;
+  --blue:#91d9ff;
+  --shadow:0 20px 55px rgba(0,0,0,.35);
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 10% 15%,#286b3c88,transparent 35%),
+    radial-gradient(ellipse at 90% 50%,#174d3588,transparent 40%),
+    linear-gradient(180deg,#071b13,#0c3020 55%,#102b20) !important;
+  color:var(--text);
+}
+
+body:before {
+  opacity:.13;
+  background-image:radial-gradient(#b7ff9b 1px,transparent 1px);
+  background-size:55px 55px;
+}
+
+.shell {position:relative;z-index:1}
+
+.hero,.panel,.tile,.stat,.feature {
+  background:linear-gradient(145deg,rgba(23,73,47,.96),rgba(9,39,27,.97)) !important;
+  border:1px solid rgba(153,239,148,.22) !important;
+  box-shadow:0 15px 40px rgba(0,0,0,.25),inset 0 1px 0 #ffffff0c !important;
+}
+
+.hero {
+  background:
+    radial-gradient(circle at 85% 15%,#9ce87c35,transparent 35%),
+    linear-gradient(140deg,#174a30,#0b281c) !important;
+}
+
+.hero:after {
+  background:radial-gradient(circle,#a6ed7b35,transparent 70%);
+}
+
+.logo {
+  background:linear-gradient(145deg,#e3ffc1,#65b95a) !important;
+  color:#12351c !important;
+  box-shadow:0 8px 28px #73d66a40,inset 0 1px 1px #fff !important;
+}
+
+nav button.active,.primary {
+  background:linear-gradient(135deg,#e0ffc0,#77c85b) !important;
+  color:#12351c !important;
+  border-color:transparent !important;
+  box-shadow:0 8px 22px #6bc95b35 !important;
+}
+
+.gold,.goldtext,.stat b,h3 {color:#c9f59c !important}
+.eyebrow {color:#a8e987 !important}
+.coin {
+  background:linear-gradient(145deg,#6caa49,#173d27) !important;
+  border-color:#d6ffad !important;
+  color:#e7ffd0 !important;
+  box-shadow:0 0 45px #83dc7955,inset 0 0 25px #b5f49b25 !important;
+}
+
+.hero-art {
+  background:
+    radial-gradient(circle at 50% 40%,#a4e97d35,transparent 58%),
+    linear-gradient(145deg,#225b39,#102d20) !important;
+  border-color:#a6e98755 !important;
+}
+
+.field,.question,.example,.rule,.achievement,
+.answer,.chat,.chart,.table div,.bubble {
+  background:#09271a !important;
+  border-color:#a5e58b25 !important;
+  color:#efffe8 !important;
+}
+
+.field:focus,.answer:hover {border-color:#a9ed83 !important}
+.answer.selected {background:#6ebd4b35 !important}
+.bar {background:#082015 !important}
+.bar i {background:linear-gradient(90deg,#6fb84f,#d8ffad) !important}
+.note {border-color:#9cdb72;background:#a1e87b0c}
+.good {color:#a9f4a8 !important}
+.medal.one {background:#c5ef87}
+.hero h2 {color:#f1ffe8}
+footer {color:#9bbba0}
+
+.swamp-scenery {
+  position:fixed;
+  inset:auto 0 0;
+  height:170px;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+  opacity:.55;
+  background:
+    radial-gradient(ellipse at 15% 100%,#397c3e 0 10%,transparent 11%),
+    radial-gradient(ellipse at 80% 100%,#286b3d 0 15%,transparent 16%),
+    linear-gradient(0deg,#09251b 0%,#123c2b 28%,transparent 100%);
+}
+
+.swamp-lily {
+  position:absolute;
+  bottom:24px;
+  width:65px;
+  height:22px;
+  border-radius:50%;
+  background:linear-gradient(90deg,#397b45,#91d76a);
+  box-shadow:0 4px 8px #061b11;
+}
+.swamp-lily:after {
+  content:"";
+  position:absolute;
+  right:12px;
+  top:0;
+  width:24px;
+  height:15px;
+  border-right:3px solid #183d25;
+  border-radius:50%;
+}
+.swamp-lily.one {left:8%}
+.swamp-lily.two {left:72%;transform:scale(.7)}
+.swamp-lily.three {left:48%;transform:scale(.5)}
+
+.swamp-light {
+  position:absolute;
+  width:5px;height:5px;
+  border-radius:50%;
+  background:#d9ff9b;
+  box-shadow:0 0 12px 4px #c9ff8c;
+  animation:firefly 4s ease-in-out infinite alternate;
+}
+.swamp-light.a {left:15%;top:35%}
+.swamp-light.b {left:48%;top:20%;animation-delay:1s}
+.swamp-light.c {right:18%;top:45%;animation-delay:2s}
+.swamp-light.d {right:40%;top:15%;animation-delay:.5s}
+
+@keyframes firefly {
+  from {transform:translate(0,0);opacity:.25}
+  to {transform:translate(18px,-18px);opacity:1}
+}
+
+/* USTOZCHA */
+#swampTeacher {
+  position:fixed;
+  right:22px;
+  bottom:18px;
+  z-index:9999;
+  width:145px;
+  height:175px;
+  cursor:pointer;
+  filter:drop-shadow(0 10px 13px #0008);
+  animation:teacherFloat 3s ease-in-out infinite;
+}
+@keyframes teacherFloat {
+  0%,100% {transform:translateY(0) rotate(-2deg)}
+  50% {transform:translateY(-9px) rotate(2deg)}
+}
+
+#swampTeacher .ogre {
+  position:absolute;
+  left:29px;
+  top:25px;
+  width:91px;
+  height:91px;
+  border-radius:48% 48% 43% 43%;
+  background:linear-gradient(145deg,#b4ed77,#4e9b40);
+  border:3px solid #316f34;
+  box-shadow:inset -8px -9px 0 #327a35;
+}
+
+#swampTeacher .ear {
+  position:absolute;
+  top:47px;
+  width:37px;
+  height:18px;
+  background:linear-gradient(#a9e66d,#559b43);
+  border:3px solid #36723a;
+  border-radius:100% 15% 100% 15%;
+}
+#swampTeacher .ear.left {
+  left:2px;
+  transform:rotate(18deg);
+}
+#swampTeacher .ear.right {
+  right:0;
+  transform:scaleX(-1) rotate(18deg);
+}
+
+#swampTeacher .eyes {
+  position:absolute;
+  top:29px;
+  left:17px;
+  display:flex;
+  gap:12px;
+}
+#swampTeacher .eye {
+  width:23px;
+  height:25px;
+  border-radius:50%;
+  background:white;
+  border:2px solid #426b2e;
+  position:relative;
+}
+#swampTeacher .eye:after {
+  content:"";
+  position:absolute;
+  width:8px;height:10px;
+  border-radius:50%;
+  background:#263b20;
+  left:8px;top:7px;
+}
+
+#swampTeacher .nose {
+  position:absolute;
+  width:18px;height:12px;
+  border-radius:50%;
+  background:#4d913e;
+  left:34px;top:57px;
+}
+#swampTeacher .mouth {
+  position:absolute;
+  width:37px;height:17px;
+  left:26px;top:67px;
+  background:#542b25;
+  border-radius:5px 5px 50% 50%;
+  border:2px solid #326b31;
+  overflow:hidden;
+}
+#swampTeacher .mouth:after {
+  content:"";
+  position:absolute;
+  bottom:-5px;left:7px;
+  width:23px;height:8px;
+  border-radius:50%;
+  background:#fff1d5;
+}
+
+#swampTeacher .body {
+  position:absolute;
+  left:43px;top:106px;
+  width:62px;height:43px;
+  border-radius:25px 25px 13px 13px;
+  background:linear-gradient(145deg,#b5e879,#5b9d42);
+  border:3px solid #36743a;
+}
+#swampTeacher .vest {
+  position:absolute;
+  left:13px;top:5px;
+  width:31px;height:34px;
+  background:#80572f;
+  border-radius:8px 8px 12px 12px;
+  border:2px solid #52391f;
+}
+#swampTeacher .arm {
+  position:absolute;
+  width:15px;height:37px;
+  top:110px;
+  background:#83c65a;
+  border:3px solid #36743a;
+  border-radius:15px;
+}
+#swampTeacher .arm.left {
+  left:30px;transform:rotate(25deg);
+}
+#swampTeacher .arm.right {
+  right:19px;transform:rotate(-35deg);
+  transform-origin:top;
+  animation:wave 1.8s ease-in-out infinite;
+}
+@keyframes wave {
+  0%,100% {transform:rotate(-35deg)}
+  50% {transform:rotate(-75deg)}
+}
+#swampTeacher .foot {
+  position:absolute;
+  top:143px;
+  width:26px;height:13px;
+  border-radius:50%;
+  background:#477e39;
+}
+#swampTeacher .foot.left {left:47px}
+#swampTeacher .foot.right {left:78px}
+
+#swampTeacher .tag {
+  position:absolute;
+  left:0;right:0;
+  bottom:-5px;
+  text-align:center;
+  font-size:11px;
+  font-weight:900;
+  color:#eaffd9;
+  background:#164b2c;
+  border:1px solid #9de47c;
+  border-radius:20px;
+  padding:4px;
+}
+
+#teacherBubble {
+  position:fixed;
+  right:150px;
+  bottom:55px;
+  z-index:9998;
+  width:min(300px,calc(100vw - 175px));
+  padding:15px;
+  border-radius:18px;
+  background:linear-gradient(145deg,#eaffd9,#b7e994);
+  color:#173c22;
+  border:2px solid #6fae4c;
+  box-shadow:0 12px 35px #0007;
+  font-weight:700;
+  animation:bubbleIn .25s ease-out;
+}
+#teacherBubble.hidden {display:none}
+#teacherBubble p {margin:0 0 9px}
+#teacherBubble button {
+  border:0;
+  border-radius:10px;
+  background:#397b3d;
+  color:white;
+  padding:7px 12px;
+  font-weight:800;
+}
+@keyframes bubbleIn {
+  from {opacity:0;transform:translateY(12px) scale(.95)}
+  to {opacity:1;transform:translateY(0) scale(1)}
+}
+
+#teacherPanel {
+  position:fixed;
+  right:18px;
+  bottom:190px;
+  width:min(330px,calc(100vw - 36px));
+  z-index:9997;
+  padding:18px;
+  border:2px solid #8bd66c;
+  border-radius:20px;
+  color:#efffe8;
+  background:linear-gradient(145deg,#194c30,#09281b);
+  box-shadow:0 15px 45px #0009;
+}
+#teacherPanel.hidden {display:none}
+#teacherPanel h3 {margin:0 0 8px;color:#d7ffb6}
+#teacherPanel button {
+  border:1px solid #9cdd79;
+  background:#28653a;
+  color:white;
+  padding:9px 12px;
+  border-radius:11px;
+  margin:4px 3px 0 0;
+  font-weight:700;
+}
+#teacherPanel button:hover {background:#4d984d}
+#teacherPanel .teacher-close {
+  float:right;
+  padding:4px 9px;
+}
+
+@media(max-width:520px) {
+  #swampTeacher {
+    transform:scale(.8);
+    transform-origin:bottom right;
+    right:8px;
+    bottom:8px;
+  }
+  #teacherBubble {
+    right:105px;
+    bottom:42px;
+    width:calc(100vw - 125px);
+  }
+  #teacherPanel {right:10px;bottom:145px}
+}
+`;
+document.head.appendChild(swampStyle);
+
+/* Botqoqlik manzarasi */
+const scenery = document.createElement("div");
+scenery.className = "swamp-scenery";
+scenery.innerHTML = `
+  <div class="swamp-lily one"></div>
+  <div class="swamp-lily two"></div>
+  <div class="swamp-lily three"></div>
+  <div class="swamp-light a"></div>
+  <div class="swamp-light b"></div>
+  <div class="swamp-light c"></div>
+  <div class="swamp-light d"></div>
+`;
+document.body.appendChild(scenery);
+
+/* Ustozcha */
+const teacher = document.createElement("div");
+teacher.id = "swampTeacher";
+teacher.setAttribute("role","button");
+teacher.setAttribute("aria-label","Botqoqlik ustozchasi");
+teacher.innerHTML = `
+  <div class="ear left"></div>
+  <div class="ear right"></div>
+  <div class="ogre">
+    <div class="eyes">
+      <div class="eye"></div>
+      <div class="eye"></div>
+    </div>
+    <div class="nose"></div>
+    <div class="mouth"></div>
+  </div>
+  <div class="arm left"></div>
+  <div class="arm right"></div>
+  <div class="body"><div class="vest"></div></div>
+  <div class="foot left"></div>
+  <div class="foot right"></div>
+  <div class="tag">BOTQOQ USTOZ 😂</div>
+`;
+document.body.appendChild(teacher);
+
+/* Gapiradigan oynacha */
+const bubble = document.createElement("div");
+bubble.id = "teacherBubble";
+bubble.className = "hidden";
+bubble.innerHTML = `
+  <p id="teacherText">Hoy, shogird! Bugun miyamizni ishlatamizmi? 😂</p>
+  <button id="teacherMore">Yana gapir!</button>
+`;
+document.body.appendChild(bubble);
+
+/* Yordam paneli */
+const panel = document.createElement("div");
+panel.id = "teacherPanel";
+panel.className = "hidden";
+panel.innerHTML = `
+  <button class="teacher-close" id="teacherClose">✕</button>
+  <h3>🌿 Botqoq ustoz akademiyasi</h3>
+  <p>Hoy, shogird! Qayerda yordam kerak?</p>
+  <button data-teacher-help="order">Amallar tartibi</button>
+  <button data-teacher-help="mistake">Xato qildim</button>
+  <button data-teacher-help="motivate">Menga motivatsiya ber</button>
+  <button data-teacher-help="joke">Hazil ayt</button>
+  <p id="teacherHelpText" style="margin:12px 0 0;color:#d9ffc3">
+    Biror tugmani tanla!
+  </p>
+`;
+document.body.appendChild(panel);
+
+const teacherLines = [
+  "Voy-bo‘! Bu misol meni ham botqoqqa cho‘ktirib yuboray dedi! 😂",
+  "Shoshma, shogird! Matematikada tezlik emas, to‘g‘ri fikrlash muhim!",
+  "Men bu botqoqda 300 yil yashadim, lekin bunday misolni ko‘rmaganman! 😳",
+  "Qani, miyangdagi kalkulyatorni yoqamiz!",
+  "Xato qildingmi? Hechqisi yo‘q! Men ham ba'zan nilufarni tosh deb o‘ylayman!",
+  "Ohooo! Zo‘r ishlading! Senga botqoqning faxriy nilufarini beraman! 🌸",
+  "Hoy, shogird! Qalamni qo‘yma, g‘alaba yaqin!",
+  "Bir misolni yechmasang, men botqoqdan chiqmayman! 😂"
+];
+
+let teacherLineIndex = 0;
+
+function teacherSay(message) {
+  document.getElementById("teacherText").textContent = message;
+  bubble.classList.remove("hidden");
+}
+
+teacher.addEventListener("click", () => {
+  panel.classList.toggle("hidden");
+  bubble.classList.add("hidden");
+});
+
+document.getElementById("teacherMore").addEventListener("click", () => {
+  teacherLineIndex = (teacherLineIndex + 1) % teacherLines.length;
+  teacherSay(teacherLines[teacherLineIndex]);
+});
+
+document.getElementById("teacherClose").addEventListener("click", () => {
+  panel.classList.add("hidden");
+});
+
+document.querySelectorAll("[data-teacher-help]").forEach(button => {
+  button.addEventListener("click", () => {
+    const output = document.getElementById("teacherHelpText");
+    const type = button.dataset.teacherHelp;
+
+    const help = {
+      order:
+        "1. Avval qavs ichidagi amallar. 2. Keyin ko‘paytirish va bo‘lish. 3. Oxirida qo‘shish va ayirish. Tushundingmi, shogird?",
+      mistake:
+        "Xato — bu o‘rganishning bir qismi! Misolni yana bir marta diqqat bilan ko‘rib chiq. Qaysi qadamda adashganingni topamiz.",
+      motivate:
+        "Sen uddalaysan! Har kuni ozgina mashq — katta natija. Men senga ishonaman, botqoq shogirdi! 🌿",
+      joke:
+        "Nega matematik kitob xafa ekan? Chunki uning muammolari juda ko‘p! 😂"
+    };
+
+    output.textContent = help[type];
+    teacherSay(help[type]);
+  });
+});
+
+/* Test javoblariga ustoz reaksiyasi */
+const feedbackObserver = new MutationObserver(() => {
+  const feedback = document.getElementById("feedback");
+  if (!feedback || !feedback.textContent.trim()) return;
+
+  if (feedback.classList.contains("good")) {
+    teacherSay("OHO-OO! TO‘G‘RI! 🎉 Sen haqiqiy matematik bo‘lib ketyapsan!");
+  } else if (feedback.classList.contains("bad")) {
+    teacherSay("Voy, bu safar adashdik! 😂 Xafa bo‘lma, to‘g‘ri javobni birga o‘rganamiz!");
+  }
+});
+
+feedbackObserver.observe(document.body, {
+  childList:true,
+  subtree:true,
+  characterData:true,
+  attributes:true,
+  attributeFilter:["class"]
+});
+
+/* Birinchi salomlashuv */
+setTimeout(() => {
+  teacherSay("Salom, shogird! 🌿 Botqoq akademiyasiga xush kelibsan! Men sening matematik ustozingman! 😂");
+}, 1200);
+</script>
+</body>
+</html>
+
 </body>
 </html>
