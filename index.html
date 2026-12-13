@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raqamix — matematika kursi</title>
+<meta name="claude:search" content="Raqamix is an Uzbek-language math learning portal with a student home page showing level, XP and results, a test on the four operations, practice games, a times-table trainer, formulas and a leaderboard. Dark, colourful design.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#161338;--card:#221e52;--line:#3b3579;--text:#f3f1ff;--mute:#aaa5d6;--sun:#ffc947;--mint:#4ee6b0;--rose:#ff7597;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:500 16px/1.5 Manrope,system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1,h2,.big{font-family:Unbounded,system-ui,sans-serif;margin:0}
+h1{font-size:24px}h2{font-size:18px;margin-bottom:10px}
+#xp{color:var(--sun);font-weight:700}
+.ticker{overflow:hidden;margin:16px 0;border-block:2px dashed var(--line);white-space:nowrap}
+.ticker div{display:inline-block;padding:10px 0;color:var(--mint);font:600 15px Unbounded,system-ui;animation:run 22s linear infinite}
+.ticker span{margin-right:40px}
+@keyframes run{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
+nav{display:flex;gap:8px}nav button{padding:8px 10px;font-size:14px}
+button,input{font:700 16px Manrope,system-ui;border-radius:14px;border:2px solid var(--line);padding:12px 16px}
+button{background:transparent;color:var(--text);cursor:pointer}
+button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+button.go{background:var(--sun);border-color:var(--sun);color:#2b1d00;width:100%;margin-top:10px}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+input{width:100%;background:var(--bg);color:var(--text);text-align:center;font-size:22px}
+.card{background:var(--card);border-radius:24px;padding:22px}
+.big{font-size:clamp(20px,6vw,32px);text-align:center;margin:24px 0;overflow-wrap:anywhere}
+.bar{height:10px;background:var(--bg);border-radius:9px;margin:10px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--mint);transition:width .3s}
+.ok{color:var(--mint)}.no{color:var(--rose)}.mute{color:var(--mute)}
+li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+ol{padding:0;margin:0}
+
+h3{font:600 17px Unbounded,system-ui;margin:28px 0 10px}
+.hero,.panel,.item,.stats div,.chart{background:var(--card);border-radius:20px;padding:18px}
+.hero{border:2px solid var(--sun)}.hero p{margin:0}
+.row{display:flex;justify-content:space-between;gap:12px}.line{padding:10px 0;border-bottom:1px solid var(--line)}
+.stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stats{margin-top:10px}
+.stats b{display:block;font:800 24px Unbounded,system-ui;color:var(--mint)}
+.item{display:block;width:100%;text-align:left}.item b,.item span{display:block}.item span{color:var(--mute);font-weight:500}.item .ok,.item .tag{margin-top:8px;color:var(--mint)}
+.chart{display:flex;align-items:flex-end;gap:8px}.chart div{flex:1;text-align:center}.chart i{display:block;background:var(--sun);border-radius:6px}
+.nums{display:flex;flex-wrap:wrap;gap:8px}.rule{color:var(--mint);font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Raqamix</h1><nav><button data-go="home">Bosh sahifa</button><button data-go="rank">Reyting</button></nav></header>
+<div class="ticker" aria-label="Qoidalar"><div id="rules"></div></div>
+<div id="app"></div>
+</main>
+<script>
+const Q=['2566+255','8489+644','72905+54276','155+155','192658-45879','4597-256','(718+639)+6282','(6486+4259)-6282','(1083+5017)-4752','(5561-1439)+9278','55×333','321+91×91:91','40×700×250','210:35','(720×20):20','34×809-1218:(1866-24×27)','81×109+24200:(1866-41×16)','(246535-85897):1306-(1067154:4807-111)','(707×20):101','2304:48'];
+let db={name:'',users:{}};
+try{db=JSON.parse(localStorage.getItem('raqamix'))||db}catch(e){}
+const save=()=>{try{localStorage.setItem('raqamix',JSON.stringify(db))}catch(e){}};
+const me=()=>{const u=db.users[db.name]||(db.users[db.name]={xp:0,best:0});u.g=u.g||{};u.log=u.log||[];return u};
+const $=id=>document.getElementById(id),box=$('app');
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const solve=s=>Function('return '+s.replace(/×/g,'*').replace(/:/g,'/'))();
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const bar=p=>`<div class="bar"><i style="width:${p}%"></i></div>`;
+const card=(go,t,d,extra='')=>`<button class="item" data-go="${go}"><b>${t}</b><span>${d}</span>${extra}</button>`;
+const GAMES={mul:['Ko‘paytirish jadvali','Misollar bittalab so‘raladi',()=>`${rnd(2,9)} × ${rnd(2,9)}`],
+ div:['Bo‘lish ustasi','Jadval bo‘yicha bo‘lish',()=>{const a=rnd(2,9),b=rnd(2,9);return `${a*b} : ${a}`}],
+ add:['Tez hisob','Qo‘shish va ayirish',()=>{const a=rnd(100,999),b=rnd(10,99);return `${a} ${rnd(0,1)?'+':'−'} ${b}`}],
+ order:['Amallar tartibi','Avval qaysi amal?',()=>`${rnd(2,20)} + ${rnd(2,9)} × ${rnd(2,9)}`]};
+const R=['a + b = b + a','a × b = b × a','(a + b) + c = a + (b + c)','a × (b + c) = a×b + a×c','a × 1 = a','a : 1 = a','Avval qavs, keyin × va :, so‘ng + va −'];
+function home(){
+ const u=me(),lv=Math.floor(u.xp/100)+1,best=u.best,games=Object.values(u.g).reduce((s,x)=>s+x,0),n=u.log.length,avg=n?Math.round(u.log.reduce((s,x)=>s+x.p,0)/n):0;
+ box.innerHTML=`<div class="hero"><p>Salom,</p><h2>${esc(db.name)}!</h2><div class="row"><b>${lv}-daraja</b><b>${u.xp} XP</b></div>${bar(u.xp%100)}<small>Keyingi darajagacha ${100-u.xp%100} XP</small></div>
+ <div class="stats">${[[best*10,'Testlar XP'],[games,'O‘yinlar XP'],[n,'Yechilgan testlar'],[avg+'%','O‘rtacha natija']].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+ <h3>Vazifalar</h3>${card('lesson','1-test. Natural sonlar ustida 4 amal','20 ta misol, o‘tish chegarasi 60%',`<span class="${best>=12?'ok':'tag'}">${best>=12?'Topshirildi':'Ochiq'}</span>`)}
+ <h3>Kurslarim</h3>${card('lesson','Matematika asoslari',(best>=12?1:0)+'/1 dars tugatildi',bar(best*5)+`<span class="tag">${best*5}%</span>`)}
+ <h3>Oldingi natijalar</h3>${n?'<div class="chart">'+u.log.slice(-8).map(x=>`<div><i style="height:${x.p}px"></i><small>${x.p}%</small></div>`).join('')+'</div>':'<p class="mute">Hali test yechilmagan. 1-testdan boshlang.</p>'}
+ <h3>Amaliy o‘yinlar</h3><p class="mute">Har o‘yindan 10 XP gacha, eng yaxshi natijangiz hisoblanadi.</p><div class="grid">${Object.entries(GAMES).map(([k,g])=>card(k,g[0],g[1],`<span class="tag">${k in u.g?'Eng yaxshi: '+u.g[k]+'/10':'Hali o‘ynalmagan'}</span>`)).join('')}</div>
+ <h3>Matematika laboratoriyasi</h3><div class="grid">${card('table','Jadval trenajyori','Sonni bosib, jadvalini ko‘ring')}${card('rules','Formulalar','Barcha qoidalar')}</div>`;
+}
+function quiz(title,list,done){
+ let i=0,score=0;
+ const ask=()=>{
+  box.innerHTML=`<div class="panel"><b>${title}</b><p class="mute">${i+1}-misol, jami ${list.length} ta</p>${bar(i/list.length*100)}<div class="big">${list[i].replace(/([+\-×:])/g,' $1 ')} = ?</div><form id="f"><input id="in" inputmode="numeric" autocomplete="off" required><button class="go" id="btn">Tekshirish</button></form><p id="msg" aria-live="polite"></p></div>`;
+  let checked=false;$('in').focus();
+  $('f').onsubmit=e=>{e.preventDefault();
+   if(checked){++i<list.length?ask():done(score);return}
+   const v=$('in').value.replace(/\s/g,'');if(!v)return;
+   checked=true;const c=solve(list[i].replace('−','-')),ok=Number(v)===c;if(ok)score++;
+   $('in').readOnly=true;$('btn').textContent='Keyingisi';$('msg').className=ok?'ok':'no';$('msg').textContent=ok?'To‘g‘ri!':'Xato. To‘g‘ri javob: '+c;
+  };
+ };
+ ask();
+}
+function result(big,text){box.innerHTML=`<div class="panel"><div class="big">${big}</div><p>${text}</p><button class="go" data-go="home">Bosh sahifaga qaytish</button></div>`}
+function go(v){
+ if(!db.name){box.innerHTML='<div class="panel"><h2>Ismingizni yozing</h2><form id="f"><input id="in" maxlength="30" required><button class="go">Kirish</button></form></div>';
+  $('f').onsubmit=e=>{e.preventDefault();const n=$('in').value.trim();if(n){db.name=n;me();save();go('home')}};return}
+ scrollTo(0,0);
+ if(v==='home')home();
+ else if(v==='lesson'){box.innerHTML='<div class="panel"><h2>1-dars. Natural sonlar ustida 4 amal</h2><p>Qo‘shish, ayirish, ko‘paytirish va bo‘lish. Tartib: avval qavs ichi, keyin ko‘paytirish va bo‘lish, oxirida qo‘shish va ayirish.</p><p class="mute">Masalan: 2 + 3 × (8 − 4) = 2 + 3 × 4 = 14</p><button class="go" id="s">Testni boshlash</button></div>';
+  $('s').onclick=()=>quiz('1-test',Q,s=>{const u=me(),gain=Math.max(0,s-u.best)*10;u.xp+=gain;u.best=Math.max(u.best,s);u.log.push({p:s*5});save();result(s*5+'%',(s>=12?'Testdan o‘tdingiz!':'60% kerak, yana urinib ko‘ring.')+` ${s}/20, +${gain} XP`)})}
+ else if(GAMES[v])quiz(GAMES[v][0],Array.from({length:10},GAMES[v][2]),s=>{const u=me(),gain=Math.max(0,s-(u.g[v]||0));u.xp+=gain;u.g[v]=Math.max(u.g[v]||0,s);save();result(s+'/10',`+${gain} XP`)});
+ else if(v==='table'){box.innerHTML='<div class="panel"><h2>Jadval trenajyori</h2><div class="nums">'+[2,3,4,5,6,7,8,9].map(k=>`<button data-n="${k}">${k}</button>`).join('')+'</div><div id="t"></div></div>';
+  box.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{$('t').innerHTML=[1,2,3,4,5,6,7,8,9,10].map(k=>`<p>${b.dataset.n} × ${k} = ${b.dataset.n*k}</p>`).join('')})}
+ else if(v==='rules')box.innerHTML='<div class="panel"><h2>Formulalar</h2>'+R.map(r=>`<p class="rule">${r}</p>`).join('')+'</div>';
+ else if(v==='rank'){box.innerHTML='<div class="panel"><h2>Reyting (shu qurilmada)</h2>'+Object.entries(db.users).sort((a,b)=>b[1].xp-a[1].xp).map(([n,u],k)=>`<div class="row line"><span>${k+1}. ${esc(n)}</span><b>${u.xp} XP</b></div>`).join('')+'<button class="go" id="s">Boshqa o‘quvchi kirishi</button></div>';
+  $('s').onclick=()=>{db.name='';save();go('home')}}
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(t.dataset.go)});
+$('rules').innerHTML=[...R,...R].map(r=>`<span>${r}</span>`).join('');
+go('home');
+</script>
+</body>
+</html>
