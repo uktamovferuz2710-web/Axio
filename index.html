@@ -111,7 +111,7 @@ footer{text-align:center;color:#9bbba0;font-size:12px;padding:30px 0 0}
   <button data-page="lessons">Mavzular</button>
   <button data-page="rank">Reyting</button>
   <button data-page="profile">Profil</button>
-  <button id="installAppBtn" type="button" hidden>⬇ AXIO ilovasini o‘rnatish</button>
+  <button id="installAppBtn" type="button">⬇ AXIO ilovasini o‘rnatish</button>
  </nav>
 </header>
 <div class="topline"><span class="eyebrow">YOUR MIND. YOUR POWER.</span><span id="topUser" class="pill">Mehmon</span></div>
@@ -173,7 +173,51 @@ const LESSONS={
   steps:["Tub son — faqat 1 ga va o‘ziga bo‘linadigan, 1 dan katta natural son.","Tub sonlarga misollar: 2, 3, 5, 7, 11, 13, 17, 19.","Berilgan sonni eng kichik tub son 2 ga bo‘lishdan boshlang.","Bo‘linmasa, keyingi tub son 3, 5, 7 va hokazolarni tekshiring.","Bo‘lishni natija 1 bo‘lguncha davom ettiring.","Hosil bo‘lgan tub bo‘luvchilar ko‘paytmasi berilgan sonning tub ko‘paytuvchilarga ajratilishidir."],
   examples:[["60 sonini ajratish","60",["60 : 2 = 30","30 : 2 = 15","15 : 3 = 5","5 : 5 = 1","60 = 2 × 2 × 3 × 5 = 2² × 3 × 5"],"2²×3×5"],["84 sonini ajratish","84",["84 : 2 = 42","42 : 2 = 21","21 : 3 = 7","7 : 7 = 1","84 = 2 × 2 × 3 × 7 = 2² × 3 × 7"],"2²×3×7"],["120 sonini ajratish","120",["120 : 2 = 60","60 : 2 = 30","30 : 2 = 15","15 : 3 = 5","5 : 5 = 1","120 = 2³ × 3 × 5"],"2³×3×5"]],
   boardTasks:[{q:"84 sonini tub ko‘paytuvchilarga ajrating.",answers:["2^2*3*7","2*2*3*7","2²×3×7","2²*3*7"],hint:"84 ni avval 2 ga, keyin yana 2 ga bo‘ling."},{q:"60 sonini tub ko‘paytuvchilarga ajrating.",answers:["2^2*3*5","2*2*3*5","2²×3×5","2²*3*5"],hint:"60 : 2 = 30, 30 : 2 = 15. Keyin 3 va 5."},{q:"45 sonini tub ko‘paytuvchilarga ajrating.",answers:["3^2*5","3*3*5","3²×5","3²*5"],hint:"45 : 3 = 15, 15 : 3 = 5."}]
+ },
+
+ "ekub-ekuk":{
+  id:"ekub-ekuk",number:4,short:"EKUB · EKUK",title:"EKUB va EKUK",
+  summary:"Ikki yoki undan ortiq natural sonning eng katta umumiy bo‘luvchisi va eng kichik umumiy karralisini topish.",
+  steps:["EKUB — berilgan sonlarning umumiy bo‘luvchilari ichidagi eng kattasi.","EKUK — berilgan sonlarning umumiy karralilari ichidagi eng kichigi.","EKUB topish uchun sonlarni tub ko‘paytuvchilarga ajrating va umumiy tub ko‘paytuvchilarning kichik darajalarini oling.","EKUK topish uchun barcha tub ko‘paytuvchilarning eng katta darajalarini oling.","Tekshirish: EKUB(a,b) × EKUK(a,b) = a × b."],
+  examples:[["EKUB ni topish","24 va 36",["24 = 2³ × 3","36 = 2² × 3²","Umumiy kichik darajalar: 2² × 3 = 12"],"12"],["EKUK ni topish","12 va 18",["12 = 2² × 3","18 = 2 × 3²","Eng katta darajalar: 2² × 3² = 36"],"36"],["EKUB va EKUK","8 va 20",["8 = 2³, 20 = 2² × 5","EKUB = 2² = 4","EKUK = 2³ × 5 = 40"],"4 va 40"]],
+  boardTasks:[{q:"EKUB(18, 24) ni toping.",answers:["6"],hint:"18 = 2 × 3², 24 = 2³ × 3. Umumiy kichik darajalarni oling."},{q:"EKUK(6, 8) ni toping.",answers:["24"],hint:"6 = 2 × 3, 8 = 2³. Eng katta darajalarni oling."},{q:"EKUB(15, 25) va EKUK(15, 25) ni toping. Javobni vergul bilan yozing.",answers:["5,75","5 75","5;75"],hint:"15 = 3 × 5, 25 = 5². EKUB = 5, EKUK = 75."}]
+ },
+ "oddiy-kasrlar":{
+  id:"oddiy-kasrlar",number:5,short:"KASRLAR",title:"Oddiy kasrlar",
+  summary:"Surat, maxraj, to‘g‘ri va noto‘g‘ri kasrlar, aralash sonlar hamda kasrlarni qisqartirish.",
+  steps:["Kasr chizig‘ining yuqorisidagi son surat, pastidagi son maxraj deyiladi.","Maxraj nol bo‘la olmaydi.","Surati maxrajidan kichik kasr to‘g‘ri kasr deyiladi; surati maxrajiga teng yoki undan katta bo‘lsa noto‘g‘ri kasr deyiladi.","Kasrni qisqartirish uchun surat va maxrajni bir xil, 1 dan katta umumiy bo‘luvchiga bo‘ling.","Noto‘g‘ri kasrni aralash songa aylantirishda suratni maxrajga bo‘ling: bo‘linma butun qism, qoldiq esa yangi surat bo‘ladi."],
+  examples:[["Kasrni qisqartirish","12/18",["12 va 18 ning EKUBi 6","12 : 6 = 2; 18 : 6 = 3","12/18 = 2/3"],"2/3"],["Noto‘g‘ri kasrni aralash songa aylantirish","11/4",["11 : 4 = 2, qoldiq 3","Butun qism 2, surat 3, maxraj 4"],"2 3/4"],["Aralash sonni noto‘g‘ri kasrga aylantirish","2 1/3",["2 × 3 + 1 = 7","Maxraj o‘zgarmaydi"],"7/3"]],
+  boardTasks:[{q:"18/24 kasrni qisqartiring.",answers:["3/4"],hint:"18 va 24 ni 6 ga bo‘ling."},{q:"15/4 ni aralash songa aylantiring.",answers:["3 3/4","3+3/4","3(3/4)"],hint:"15 : 4 = 3, qoldiq 3."},{q:"2 2/5 ni noto‘g‘ri kasrga aylantiring.",answers:["12/5"],hint:"2 × 5 + 2 = 12. Maxraj 5 bo‘lib qoladi."}]
+ },
+ "kasr-amallari":{
+  id:"kasr-amallari",number:6,short:"KASR AMALLARI",title:"Oddiy kasrlarni qo‘shish, ayirish, ko‘paytirish va bo‘lish",
+  summary:"Oddiy kasrlar ustida to‘rtta arifmetik amalni bajarish qoidalari.",
+  steps:["Maxrajlari teng kasrlarni qo‘shish yoki ayirishda suratlar qo‘shiladi yoki ayiriladi, maxraj o‘zgarmaydi.","Maxrajlari har xil kasrlarni qo‘shish yoki ayirishdan oldin umumiy maxraj topiladi.","Kasrlarni ko‘paytirishda suratlar o‘zaro, maxrajlar o‘zaro ko‘paytiriladi.","Kasrni kasrga bo‘lish uchun ikkinchi kasrning teskarisini olib ko‘paytiring.","Natijani imkon bo‘lsa qisqartiring. Nolga bo‘lish mumkin emas."],
+  examples:[["Qo‘shish","1/3 + 1/6",["Umumiy maxraj 6","1/3 = 2/6","2/6 + 1/6 = 3/6 = 1/2"],"1/2"],["Ayirish","3/4 − 1/4",["Maxrajlar teng","(3 − 1)/4 = 2/4","2/4 = 1/2"],"1/2"],["Ko‘paytirish va bo‘lish","2/3 × 3/5; 2/3 : 4/5",["Ko‘paytirish: 6/15 = 2/5","Bo‘lish: 2/3 × 5/4 = 10/12 = 5/6"],"2/5 va 5/6"]],
+  boardTasks:[{q:"1/4 + 1/2 ni hisoblang.",answers:["3/4"],hint:"1/2 = 2/4, demak 1/4 + 2/4 = 3/4."},{q:"5/6 − 1/3 ni hisoblang.",answers:["1/2"],hint:"1/3 = 2/6. 5/6 − 2/6 = 3/6 = 1/2."},{q:"3/5 × 10/9 ni hisoblang.",answers:["2/3"],hint:"30/45 hosil bo‘ladi. Surat va maxrajni 15 ga qisqartiring."}]
+ },
+ "onli-kasr-amallari":{
+  id:"onli-kasr-amallari",number:7,short:"O‘NLI KASRLAR",title:"O‘nli kasrlarni qo‘shish, ayirish, ko‘paytirish va bo‘lish",
+  summary:"Vergulli sonlarni ustun shaklida qo‘shish-ayirish, ko‘paytirish va bo‘lish.",
+  steps:["Qo‘shish va ayirishda vergullarni bir chiziqqa keltiring; zarur bo‘lsa oxiriga nol yozing.","Ko‘paytirishda avval vergulsiz ko‘paytiring, so‘ng ikkala ko‘paytuvchidagi kasr xonalari sonini jamlab natijada vergul qo‘ying.","O‘nli kasrni natural songa bo‘lishda vergulni bo‘linmada ham mos joyda qo‘ying.","O‘nli kasrni o‘nli kasrga bo‘lishda bo‘luvchini natural songa aylantirish uchun ikkala sondagi vergulni bir xil xona o‘ngga suring.","Javobni taxminiy hisob bilan tekshirib ko‘ring."],
+  examples:[["Qo‘shish","2,35 + 1,4",["1,4 = 1,40","2,35 + 1,40 = 3,75"],"3,75"],["Ayirish","5,2 − 1,75",["5,2 = 5,20","5,20 − 1,75 = 3,45"],"3,45"],["Ko‘paytirish va bo‘lish","1,2 × 0,3; 4,8 : 0,6",["12 × 3 = 36; jami 2 kasr xonasi: 0,36","4,8 : 0,6 = 48 : 6 = 8"],"0,36 va 8"]],
+  boardTasks:[{q:"3,45 + 2,7 ni hisoblang.",answers:["6,15","6.15"],hint:"2,7 ni 2,70 deb yozing: 3,45 + 2,70 = 6,15."},{q:"7,2 − 3,85 ni hisoblang.",answers:["3,35","3.35"],hint:"7,2 = 7,20. 7,20 − 3,85 = 3,35."},{q:"2,4 × 0,5 ni hisoblang.",answers:["1,2","1.2"],hint:"24 × 5 = 120. Jami ikki kasr xonasi: 1,20 = 1,2."}]
+ },
+ "davriy-kasrlar":{
+  id:"davriy-kasrlar",number:8,short:"DAVRIY KASRLAR",title:"Davriy kasrlar",
+  summary:"O‘nli yozuvida bir yoki bir nechta raqamlar cheksiz takrorlanadigan davriy kasrlar.",
+  steps:["O‘nli yozuvda bir xil raqam yoki raqamlar guruhi cheksiz takrorlansa, davriy kasr deyiladi.","Takrorlanadigan raqamlar guruhi davr deyiladi va qavs ichida ko‘rsatilishi mumkin: 0,(3).","Sof davriy kasrda davr verguldan darhol keyin boshlanadi: 0,(27).","Aralash davriy kasrda davrdan oldin takrorlanmaydigan raqamlar bo‘ladi: 0,1(6).","Oddiy kasrni bo‘lish orqali davriy o‘nli kasr ko‘rinishida yozish mumkin."],
+  examples:[["Sof davriy kasr","1/3",["1 : 3 = 0,333…","3 raqami takrorlanadi","Yozilishi: 0,(3)"],"0,(3)"],["Davrni aniqlash","0,272727…",["27 guruhi takrorlanadi","Davr — 27"],"0,(27)"],["Aralash davriy kasr","0,1666…",["Verguldan keyin 1 takrorlanmaydi","6 raqami takrorlanadi","Yozilishi: 0,1(6)"],"0,1(6)"]],
+  boardTasks:[{q:"1/3 ni davriy o‘nli kasr ko‘rinishida yozing.",answers:["0,(3)","0. (3)","0,333...","0.333..."],hint:"1 ni 3 ga bo‘ling: 0,333…"},{q:"0,454545… kasrning davrini yozing.",answers:["45"],hint:"Takrorlanayotgan ikki raqam — 45."},{q:"1/6 ni davriy o‘nli kasr ko‘rinishida yozing.",answers:["0,1(6)","0.1(6)","0,1666...","0.1666..."],hint:"1 : 6 = 0,1666…; 1 davriy emas, 6 takrorlanadi."}]
+ },
+ "oddiy-tenglamalar":{
+  id:"oddiy-tenglamalar",number:9,short:"TENGLAMALAR",title:"Oddiy tenglamalar",
+  summary:"Noma’lum son qatnashgan tenglamalarni teskari amallar yordamida yechish va tekshirish.",
+  steps:["Tenglama — noma’lum son qatnashgan tenglik.","Noma’lum qo‘shiluvchini topish uchun yig‘indidan ma’lum qo‘shiluvchini ayiring.","Noma’lum kamayuvchini topish uchun ayirma va ayriluvchini qo‘shing; noma’lum ayriluvchini topish uchun kamayuvchidan ayirmani ayiring.","Noma’lum ko‘paytuvchini topish uchun ko‘paytmani ma’lum ko‘paytuvchiga bo‘ling.","Noma’lum bo‘linuvchini topish uchun bo‘linmani bo‘luvchiga ko‘paytiring; noma’lum bo‘luvchini topish uchun bo‘linuvchini bo‘linmaga bo‘ling.","Topilgan qiymatni dastlabki tenglamaga qo‘yib tekshiring."],
+  examples:[["Qo‘shishli tenglama","x + 17 = 42",["x = 42 − 17","x = 25","Tekshirish: 25 + 17 = 42"],"25"],["Ko‘paytirishli tenglama","6x = 54",["x = 54 : 6","x = 9","Tekshirish: 6 × 9 = 54"],"9"],["Ayirishli tenglama","x − 8 = 19",["x = 19 + 8","x = 27","Tekshirish: 27 − 8 = 19"],"27"]],
+  boardTasks:[{q:"x + 23 = 51 tenglamani yeching.",answers:["28"],hint:"Noma’lum qo‘shiluvchini topish uchun 51 dan 23 ni ayiring."},{q:"7x = 63 tenglamani yeching.",answers:["9"],hint:"Ikkala tomonni 7 ga bo‘ling."},{q:"x : 5 = 8 tenglamani yeching.",answers:["40"],hint:"Noma’lum bo‘linuvchini topish uchun 8 ni 5 ga ko‘paytiring."}]
  }
+
 };
 const TOPIC=LESSONS["natural-4-amal"];
 let currentTopicId=TOPIC.id;
@@ -337,7 +381,7 @@ function lessons(){
     const st=user().topics[item.id]||{read:false,passed:false};
     return `<section class="panel lesson-card"><div class="row"><span class="pill">${item.number}-MAVZU · ${item.short}</span><span class="pill">${st.passed?"✓ Yakunlangan":st.read?"O‘qilgan":"Yangi"}</span></div><h2>${item.title}</h2><p class="muted">${item.summary}</p><div class="lesson-progress"><i style="width:${st.passed?100:st.read?35:0}%"></i></div><div class="actions"><button class="btn primary" data-open-topic="${item.id}">Mavzuni ochish →</button><button class="btn" data-open-quiz="${item.id}">Testni boshlash</button></div></section>`;
   }).join("");
-  app.innerHTML=`<div class="topline"><div><span class="eyebrow">ACADEMY · O‘QUV YO‘LI</span><h2>Matematika mavzulari</h2></div><span class="pill">3 ta mavzu</span></div>${cards}<div class="note">Har bir mavzuda nazariya, namunaviy misollar, interaktiv doska va mavzu testi mavjud.</div>`;
+  app.innerHTML=`<div class="topline"><div><span class="eyebrow">ACADEMY · O‘QUV YO‘LI</span><h2>Matematika mavzulari</h2></div><span class="pill">9 ta mavzu</span></div>${cards}<div class="note">Har bir mavzuda nazariya, namunaviy misollar, interaktiv doska va mavzu testi mavjud.</div>`;
   document.querySelectorAll("[data-open-topic]").forEach(b=>b.onclick=()=>topic(b.dataset.openTopic));
   document.querySelectorAll("[data-open-quiz]").forEach(b=>b.onclick=()=>topicQuiz(b.dataset.openQuiz));
 }
@@ -433,6 +477,15 @@ function startQuiz(title,list,callback){
   draw();
 }
 
+const LESSON_QUIZZES={
+ "ekub-ekuk":[["EKUB(12, 18) nechaga teng?","6"],["EKUK(4, 6) nechaga teng?","12"],["EKUB(20, 30) nechaga teng?","10"],["EKUK(5, 7) nechaga teng?","35"],["EKUB(16, 24) nechaga teng?","8"],["EKUK(3, 9) nechaga teng?","9"],["EKUB(14, 21) nechaga teng?","7"],["EKUK(8, 12) nechaga teng?","24"],["EKUB(9, 15) nechaga teng?","3"],["EKUK(10, 15) nechaga teng?","30"]],
+ "oddiy-kasrlar":[["6/8 kasrni qisqartiring.","3/4"],["10/15 kasrni qisqartiring.","2/3"],["7/4 ni aralash songa aylantiring.","1 3/4"],["2 1/5 ni noto‘g‘ri kasrga aylantiring.","11/5"],["3/7 kasrning surati qaysi?","3"],["5/9 kasrning maxraji qaysi?","9"],["8/8 qanday songa teng?","1"],["9/4 ni aralash songa aylantiring.","2 1/4"],["12/20 kasrni qisqartiring.","3/5"],["1 dan kichik kasr qanday ataladi?","to‘g‘ri kasr"]],
+ "kasr-amallari":[["1/4 + 1/4 ni hisoblang.","1/2"],["3/5 − 1/5 ni hisoblang.","2/5"],["1/2 + 1/3 ni hisoblang.","5/6"],["3/4 − 1/2 ni hisoblang.","1/4"],["2/3 × 3/4 ni hisoblang.","1/2"],["1/2 × 2/5 ni hisoblang.","1/5"],["1/2 : 1/4 ni hisoblang.","2"],["3/5 : 3/10 ni hisoblang.","2"],["2/7 + 3/7 ni hisoblang.","5/7"],["5/6 − 1/6 ni hisoblang.","2/3"]],
+ "onli-kasr-amallari":[["1,2 + 0,8 ni hisoblang.","2"],["3,5 − 1,2 ni hisoblang.","2,3"],["0,4 × 0,5 ni hisoblang.","0,2"],["2,4 : 0,6 ni hisoblang.","4"],["1,25 + 2,5 ni hisoblang.","3,75"],["5,0 − 2,75 ni hisoblang.","2,25"],["1,5 × 2 ni hisoblang.","3"],["4,2 : 2 ni hisoblang.","2,1"],["0,25 × 4 ni hisoblang.","1"],["6,3 : 0,9 ni hisoblang.","7"]],
+ "davriy-kasrlar":[["0,333… kasr qanday yoziladi?","0,(3)"],["0,121212… kasrning davri nima?","12"],["1/3 ning davriy yozuvi?","0,(3)"],["0,777… kasrning davri nima?","7"],["0,454545… kasrning davri nima?","45"],["0,1666… kasrning qisqa yozuvi?","0,1(6)"],["0,ababab… ko‘rinishida davr nechta raqamdan iborat?","2"],["0,999… ning qiymati nechaga teng?","1"],["0,252525… ning davri nima?","25"],["0,123123… ning davri nima?","123"]],
+ "oddiy-tenglamalar":[["x + 8 = 20. x ni toping.","12"],["x − 7 = 15. x ni toping.","22"],["5x = 35. x ni toping.","7"],["x : 4 = 6. x ni toping.","24"],["x + 19 = 30. x ni toping.","11"],["3x = 27. x ni toping.","9"],["x − 12 = 8. x ni toping.","20"],["x : 5 = 9. x ni toping.","45"],["42 − x = 17. x ni toping.","25"],["x × 8 = 64. x ni toping.","8"]]
+};
+
 function topicQuiz(id=currentTopicId){
   const item=LESSONS[id]||TOPIC;
   if(item.id===TOPIC.id){
@@ -446,9 +499,9 @@ function topicQuiz(id=currentTopicId){
   }
   const questions=item.id==="bolinish-belgilari"?[
     ["246 soni 2 ga bo‘linadimi?","ha"],["135 soni 5 ga bo‘linadimi?","ha"],["729 soni 9 ga bo‘linadimi?","ha"],["124 soni 4 ga bo‘linadimi?","ha"],["1 235 soni 2 ga bo‘linadimi?","yo‘q"],["360 soni 10 ga bo‘linadimi?","ha"],["111 soni 3 ga bo‘linadimi?","ha"],["128 soni 8 ga bo‘linadimi?","ha"],["142 soni 6 ga bo‘linadimi?","yo‘q"],["4 572 soni 3 ga bo‘linadimi?","ha"]
-  ]:[
+  ]:item.id==="tub-kopaytuvchilar"?[
     ["12 sonining tub ko‘paytuvchilarga ajratilishi?","2*2*3"],["18 sonining tub ko‘paytuvchilarga ajratilishi?","2*3*3"],["20 sonining tub ko‘paytuvchilarga ajratilishi?","2*2*5"],["28 sonining tub ko‘paytuvchilarga ajratilishi?","2*2*7"],["30 sonining tub ko‘paytuvchilarga ajratilishi?","2*3*5"],["36 sonining tub ko‘paytuvchilarga ajratilishi?","2*2*3*3"],["42 sonining tub ko‘paytuvchilarga ajratilishi?","2*3*7"],["50 sonining tub ko‘paytuvchilarga ajratilishi?","2*5*5"],["63 sonining tub ko‘paytuvchilarga ajratilishi?","3*3*7"],["70 sonining tub ko‘paytuvchilarga ajratilishi?","2*5*7"]
-  ];
+  ]:(LESSON_QUIZZES[item.id]||[]);
   let i=0,score=0;
   function draw(){
     const q=questions[i];
