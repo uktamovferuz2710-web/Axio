@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#071b13">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AXIO">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="axio-192.png" type="image/png">
+<link rel="apple-touch-icon" href="axio-192.png">
 <title>AXIO — Premium Math Academy</title>
 <meta name="description" content="AXIO — premium matematika platformasi">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -68,9 +74,32 @@ footer{text-align:center;color:#9bbba0;font-size:12px;padding:30px 0 0}
 @keyframes bubbleIn{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
 #teacherPanel{position:fixed;right:18px;bottom:190px;width:min(330px,calc(100vw - 36px));z-index:9997;padding:18px;border:2px solid #8bd66c;border-radius:20px;color:#efffe8;background:linear-gradient(145deg,#194c30,#09281b);box-shadow:0 15px 45px #0009}
 #teacherPanel.hidden{display:none}#teacherPanel h3{margin:0 0 8px;color:#d7ffb6}#teacherPanel button{border:1px solid #9cdd79;background:#28653a;color:white;padding:9px 12px;border-radius:11px;margin:4px 3px 0 0;font-weight:700}#teacherPanel .teacher-close{float:right;padding:4px 9px}
+
+.lesson-card{position:relative;overflow:hidden}.lesson-card:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-55px;top:-65px;background:#b6e77a12;pointer-events:none}
+.board-wrap{background:linear-gradient(145deg,#f5f2df,#e6e0c8);border:8px solid #805b36;border-radius:15px;padding:5px;box-shadow:inset 0 0 18px #5c472b55,0 12px 25px #0005}
+#lessonBoard{display:block;width:100%;height:300px;background:repeating-linear-gradient(0deg,#fffef4 0,#fffef4 31px,#d8e4df 32px);border-radius:5px;touch-action:none;cursor:crosshair}
+.board-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.board-answer{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+.lesson-progress{height:7px;border-radius:20px;background:#061a11;overflow:hidden;margin:10px 0}.lesson-progress i{display:block;height:100%;background:linear-gradient(90deg,#73bd51,#d8ffad)}
+@media(max-width:520px){#lessonBoard{height:250px}.board-answer{grid-template-columns:1fr}}
+
 @media(max-width:800px){.hero-grid{grid-template-columns:1fr}.hero-art{min-height:140px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.shell{padding:14px 12px 45px}header{align-items:flex-start}.brand h1{font-size:16px}nav{width:100%}nav button{flex:1;padding:9px 7px;font-size:12px}.grid{grid-template-columns:1fr 1fr;gap:9px}.tile{padding:13px;min-height:110px}.panel{padding:16px}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:18px}.answers{grid-template-columns:1fr}.two{grid-template-columns:1fr}#swampTeacher{transform:scale(.8);transform-origin:bottom right;right:8px;bottom:8px}#teacherBubble{right:105px;bottom:42px;width:calc(100vw - 125px)}#teacherPanel{right:10px;bottom:145px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+#teacherBlackboard{position:fixed;inset:0;z-index:10050;background:radial-gradient(circle at 50% 0,#24583b,#071b13 72%);padding:clamp(12px,3vw,34px);display:flex;flex-direction:column;gap:12px;overflow:auto}
+#teacherBlackboard.hidden{display:none!important}
+.teacher-board-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.teacher-board-top h2{margin:0;color:#e4ffc8}
+.teacher-board-paper{flex:1;min-height:260px;border:12px solid #76502d;border-radius:13px;background:#f7f3dc;color:#1b3525;padding:clamp(16px,3vw,34px);box-shadow:inset 0 0 25px #6c593c55,0 12px 30px #0008;overflow:auto}
+.teacher-board-paper .chalk-line{font:700 clamp(19px,3vw,31px)/1.55 'DM Sans',sans-serif;white-space:pre-wrap;border-bottom:1px dashed #66856a55;padding:5px 0;animation:chalkIn .35s ease-out}
+.teacher-board-paper .chalk-line.answer{color:#176b35}
+.teacher-board-paper .chalk-line.heading{font-weight:900;color:#164c2b}
+@keyframes chalkIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+.teacher-board-controls{display:flex;gap:8px;flex-wrap:wrap}
+.teacher-board-controls button{border:1px solid #a6e987;background:#194c30;color:#f1ffe8;padding:10px 14px;border-radius:11px;font-weight:800}
+#teacherBoardStatus{color:#ccebb9;margin:0}
+@media(max-width:600px){.teacher-board-paper{border-width:7px;min-height:230px}.teacher-board-paper .chalk-line{font-size:19px}}
+
 </style>
 </head>
 <body>
@@ -82,12 +111,21 @@ footer{text-align:center;color:#9bbba0;font-size:12px;padding:30px 0 0}
   <button data-page="lessons">Mavzular</button>
   <button data-page="rank">Reyting</button>
   <button data-page="profile">Profil</button>
+  <button id="installAppBtn" type="button" hidden>⬇ AXIO ilovasini o‘rnatish</button>
  </nav>
 </header>
 <div class="topline"><span class="eyebrow">YOUR MIND. YOUR POWER.</span><span id="topUser" class="pill">Mehmon</span></div>
 <main id="app" aria-live="polite"></main>
 <footer>AXIO © 2026 · Bilim — eng qimmat investitsiya.</footer>
 </div>
+
+<!-- Botqoq ustozning katta tushuntirish doskasi -->
+<section id="teacherBlackboard" class="hidden" aria-label="Botqoq ustoz tushuntirish doskasi">
+ <div class="teacher-board-top"><div><span class="eyebrow">BOTQOQ USTOZ · JONLI DARS</span><h2 id="teacherBoardTitle">Keling, birga yechamiz!</h2></div><button class="btn" id="teacherBoardClose">✕ Darsga qaytish</button></div>
+ <div class="teacher-board-paper" id="teacherBoardPaper" aria-live="polite"></div>
+ <p id="teacherBoardStatus">Ustoz doskaga yozishga tayyor.</p>
+ <div class="teacher-board-controls"><button id="teacherBoardReplay">↻ Qayta tushuntir</button><button id="teacherBoardSpeak">🔊 Ovoz bilan o‘qish</button><button id="teacherBoardStop">🔇 Ovozni to‘xtatish</button><button id="teacherBoardClose2">Darsga qaytish →</button></div>
+</section>
 
 <!-- Firebase kutubxonalari -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -114,7 +152,31 @@ const $=id=>document.getElementById(id),app=$("app");
 
 const Q=['2566+255','8489+644','72905+54276','155+155','192658-45879','4597-256','(718+639)+6282','(6486+4259)-6282','(1083+5017)-4752','(5561-1439)+9278','55×333','321+91×91:91','40×700×250','210:35','(720×20):20','34×809-1218:(1866-24×27)','81×109+24200:(1866-41×16)','(246535-85897):1306-(1067154:4807-111)','(707×20):101','2304:48'];
 
-const TOPIC={id:"natural-4-amal",title:"Natural sonlar ustida 4 amal",summary:"Natural sonlarni qo‘shish, ayirish, ko‘paytirish va bo‘lishda amallar tartibiga rioya qilinadi.",steps:["Avval qavs ichidagi amallar bajariladi.","Keyin chapdan o‘ngga ko‘paytirish va bo‘lish bajariladi.","Oxirida chapdan o‘ngga qo‘shish va ayirish bajariladi.","Qulay guruhlash va qisqartirish usullaridan foydalaning."],examples:[["Qavsli ifoda","2 + 3 × (8 − 4)",["8 − 4 = 4","3 × 4 = 12","2 + 12 = 14"],"14"],["Ko‘paytirish va bo‘lish","321 + 91 × 91 : 91",["91 × 91 : 91 = 91","321 + 91 = 412"],"412"],["Qulay guruhlash","40 × 700 × 250",["(40 × 250) × 700","10 000 × 700 = 7 000 000"],"7000000"]]};
+const LESSONS={
+ "natural-4-amal":{
+  id:"natural-4-amal",number:1,short:"4 AMAL",title:"Natural sonlar ustida 4 amal",
+  summary:"Natural sonlarni qo‘shish, ayirish, ko‘paytirish va bo‘lishda amallar tartibiga rioya qilish.",
+  steps:["Avval qavs ichidagi amallar bajariladi.","Keyin chapdan o‘ngga ko‘paytirish va bo‘lish bajariladi.","Oxirida chapdan o‘ngga qo‘shish va ayirish bajariladi.","Bir xil darajali amallar uchrasa, ular chapdan o‘ngga qarab bajariladi.","Hisoblashni qulaylashtirish uchun sonlarni guruhlash mumkin."],
+  examples:[["Qavsli ifoda","2 + 3 × (8 − 4)",["8 − 4 = 4","3 × 4 = 12","2 + 12 = 14"],"14"],["Ko‘paytirish va bo‘lish","321 + 91 × 91 : 91",["91 × 91 : 91 = 91","321 + 91 = 412"],"412"],["Qulay guruhlash","40 × 700 × 250",["(40 × 250) × 700","10 000 × 700 = 7 000 000"],"7000000"]],
+  boardTasks:[{q:"2 + 3 × (8 − 4)",answers:["14"],hint:"Avval qavs ichidagi amalni bajaring."},{q:"321 + 91 × 91 : 91",answers:["412"],hint:"Ko‘paytirish va bo‘lishni chapdan o‘ngga bajaring."},{q:"40 × 700 × 250",answers:["7000000","7 000 000"],hint:"40 bilan 250 ni avval ko‘paytirish qulay."}]
+ },
+ "bolinish-belgilari":{
+  id:"bolinish-belgilari",number:2,short:"NBS",title:"Bo‘linish belgilari (NBS)",
+  summary:"Sonni bo‘lmasdan turib, uning ayrim sonlarga qoldiqsiz bo‘linishini aniqlash usullari.",
+  steps:["2 ga bo‘linish: oxirgi raqami 0, 2, 4, 6 yoki 8 bo‘ladi.","3 ga bo‘linish: raqamlar yig‘indisi 3 ga bo‘linadi.","4 ga bo‘linish: oxirgi ikki raqamdan tuzilgan son 4 ga bo‘linadi.","5 ga bo‘linish: oxirgi raqami 0 yoki 5 bo‘ladi.","6 ga bo‘linish: son 2 ga ham, 3 ga ham bo‘linishi kerak.","8 ga bo‘linish: oxirgi uch raqamdan tuzilgan son 8 ga bo‘linadi.","9 ga bo‘linish: raqamlar yig‘indisi 9 ga bo‘linadi.","10 ga bo‘linish: oxirgi raqami 0 bo‘ladi."],
+  examples:[["3 ga bo‘linish","4 572",["4 + 5 + 7 + 2 = 18","18 soni 3 ga bo‘linadi","Demak, 4 572 soni 3 ga bo‘linadi."],"Ha"],["4 ga bo‘linish","3 216",["Oxirgi ikki raqam: 16","16 : 4 = 4","Demak, 3 216 soni 4 ga bo‘linadi."],"Ha"],["6 ga bo‘linish","1 254",["Oxirgi raqam 4 — demak, 2 ga bo‘linadi.","1 + 2 + 5 + 4 = 12 — demak, 3 ga ham bo‘linadi.","Shuning uchun 1 254 soni 6 ga bo‘linadi."],"Ha"]],
+  boardTasks:[{q:"234 soni 2, 3, 5, 9 sonlaridan qaysilariga bo‘linadi? Raqamlar bilan vergul orqali yozing.",answers:["2,3,9","2 3 9","2;3;9","3,2,9","9,3,2"],hint:"Oxirgi raqam juft. Raqamlar yig‘indisi 9, demak 2, 3 va 9 ga bo‘linadi."},{q:"1 260 soni 2, 3, 5, 9, 10 sonlaridan qaysilariga bo‘linadi?",answers:["2,3,5,9,10","2 3 5 9 10"],hint:"Oxirgi raqami 0. Raqamlar yig‘indisi 9."},{q:"3 124 soni 4 ga bo‘linadimi? Ha yoki yo‘q deb yozing.",answers:["ha","xa"],hint:"Oxirgi ikki raqam 24. 24 soni 4 ga bo‘linadi."}]
+ },
+ "tub-kopaytuvchilar":{
+  id:"tub-kopaytuvchilar",number:3,short:"NBY",title:"Natural sonlarni tub ko‘paytuvchilarga ajratish (NBY)",
+  summary:"Natural sonni tub sonlar ko‘paytmasi ko‘rinishida ifodalash.",
+  steps:["Tub son — faqat 1 ga va o‘ziga bo‘linadigan, 1 dan katta natural son.","Tub sonlarga misollar: 2, 3, 5, 7, 11, 13, 17, 19.","Berilgan sonni eng kichik tub son 2 ga bo‘lishdan boshlang.","Bo‘linmasa, keyingi tub son 3, 5, 7 va hokazolarni tekshiring.","Bo‘lishni natija 1 bo‘lguncha davom ettiring.","Hosil bo‘lgan tub bo‘luvchilar ko‘paytmasi berilgan sonning tub ko‘paytuvchilarga ajratilishidir."],
+  examples:[["60 sonini ajratish","60",["60 : 2 = 30","30 : 2 = 15","15 : 3 = 5","5 : 5 = 1","60 = 2 × 2 × 3 × 5 = 2² × 3 × 5"],"2²×3×5"],["84 sonini ajratish","84",["84 : 2 = 42","42 : 2 = 21","21 : 3 = 7","7 : 7 = 1","84 = 2 × 2 × 3 × 7 = 2² × 3 × 7"],"2²×3×7"],["120 sonini ajratish","120",["120 : 2 = 60","60 : 2 = 30","30 : 2 = 15","15 : 3 = 5","5 : 5 = 1","120 = 2³ × 3 × 5"],"2³×3×5"]],
+  boardTasks:[{q:"84 sonini tub ko‘paytuvchilarga ajrating.",answers:["2^2*3*7","2*2*3*7","2²×3×7","2²*3*7"],hint:"84 ni avval 2 ga, keyin yana 2 ga bo‘ling."},{q:"60 sonini tub ko‘paytuvchilarga ajrating.",answers:["2^2*3*5","2*2*3*5","2²×3×5","2²*3*5"],hint:"60 : 2 = 30, 30 : 2 = 15. Keyin 3 va 5."},{q:"45 sonini tub ko‘paytuvchilarga ajrating.",answers:["3^2*5","3*3*5","3²×5","3²*5"],hint:"45 : 3 = 15, 15 : 3 = 5."}]
+ }
+};
+const TOPIC=LESSONS["natural-4-amal"];
+let currentTopicId=TOPIC.id;
 
 const GAMES={mul:["Ko‘paytirish jadvali","10 ta tezkor misol",()=>`${rand(2,12)} × ${rand(2,12)}`],div:["Bo‘lish ustasi","Bo‘lish amallari",()=>{let a=rand(2,12),b=rand(2,12);return `${a*b} : ${a}`}],add:["Tez hisob","Qo‘shish va ayirish",()=>{let a=rand(100,999),b=rand(10,99);return `${a} ${Math.random()>.5?"+":"−"} ${b}`}],order:["Amallar tartibi","Ifodalarni hisoblash",()=>`${rand(2,20)} + ${rand(2,9)} × ${rand(2,9)}`]};
 
@@ -159,13 +221,13 @@ function showCloudNotice(message){
 }
 
 function newUser(){
-  return {xp:0,best:0,topics:{},games:{},logs:[],mistakes:[],notes:[],achievements:[],streak:0,lastDay:"",dailyDone:"",history:[]};
+  return {xp:0,best:0,topics:{},games:{},logs:[],mistakes:[],notes:[],achievements:[],streak:0,lastDay:"",dailyDone:"",history:[],boardSolutions:[]};
 }
 
 function user(){
   if(!db.active)return null;
   let u=db.users[db.active]||(db.users[db.active]=newUser());
-  ["topics","games","logs","mistakes","notes","achievements","history"].forEach(k=>u[k]??=[]);
+  ["topics","games","logs","mistakes","notes","achievements","history","boardSolutions"].forEach(k=>u[k]??=[]);
   return u;
 }
 
@@ -271,14 +333,78 @@ function home(){
 
 function lessons(){
   setPage("lessons");
-  app.innerHTML=`<div class="topline"><div><span class="eyebrow">ACADEMY</span><h2>Matematika mavzulari</h2></div><span class="pill">1 ta mavzu mavjud</span></div><div class="panel"><span class="pill">1-MAVZU · +100 XP</span><h2>${TOPIC.title}</h2><p class="muted">${TOPIC.summary}</p>${progress(user().topics[TOPIC.id]?.passed?100:0)}<div class="actions"><button class="btn primary" data-action="topic">Mavzuni ochish →</button><button class="btn" data-action="quiz-topic">Testni boshlash</button></div></div><div class="note">Keyingi mavzular keyingi yangilanishlarda qo‘shilishi mumkin.</div>`;
+  const cards=Object.values(LESSONS).map(item=>{
+    const st=user().topics[item.id]||{read:false,passed:false};
+    return `<section class="panel lesson-card"><div class="row"><span class="pill">${item.number}-MAVZU · ${item.short}</span><span class="pill">${st.passed?"✓ Yakunlangan":st.read?"O‘qilgan":"Yangi"}</span></div><h2>${item.title}</h2><p class="muted">${item.summary}</p><div class="lesson-progress"><i style="width:${st.passed?100:st.read?35:0}%"></i></div><div class="actions"><button class="btn primary" data-open-topic="${item.id}">Mavzuni ochish →</button><button class="btn" data-open-quiz="${item.id}">Testni boshlash</button></div></section>`;
+  }).join("");
+  app.innerHTML=`<div class="topline"><div><span class="eyebrow">ACADEMY · O‘QUV YO‘LI</span><h2>Matematika mavzulari</h2></div><span class="pill">3 ta mavzu</span></div>${cards}<div class="note">Har bir mavzuda nazariya, namunaviy misollar, interaktiv doska va mavzu testi mavjud.</div>`;
+  document.querySelectorAll("[data-open-topic]").forEach(b=>b.onclick=()=>topic(b.dataset.openTopic));
+  document.querySelectorAll("[data-open-quiz]").forEach(b=>b.onclick=()=>topicQuiz(b.dataset.openQuiz));
 }
 
-function topic(){
-  let u=user(),st=u.topics[TOPIC.id]||{read:false,passed:false};
-  app.innerHTML=`<section class="panel"><span class="eyebrow">LESSON 01</span><h2>${TOPIC.title}</h2><p class="muted">${TOPIC.summary}</p><h3>Asosiy qoidalar</h3>${TOPIC.steps.map(x=>`<div class="rule">${x}</div>`).join("")}<h3>Namunaviy misollar</h3>${TOPIC.examples.map((x,i)=>`<div class="example"><div class="row"><b>${x[0]}</b><button class="btn small" data-toggle="${i}">Yechimni ko‘rish</button></div><div class="big-question">${x[1]}</div><div id="solution-${i}" class="hidden">${x[2].map(s=>`<p class="muted">• ${s}</p>`).join("")}<b class="good">Javob: ${x[3]}</b></div></div>`).join("")}<button class="btn full ${st.read?"":"primary"}" id="readTopic">${st.read?"✓ Nazariya o‘qilgan":"+20 XP · Nazariyani o‘qib bo‘ldim"}</button><button class="btn primary full" data-action="quiz-topic">20 ta testni boshlash</button><button class="btn full" data-action="lessons">Orqaga</button></section>`;
+function topic(id=currentTopicId){
+  currentTopicId=LESSONS[id]?id:TOPIC.id;
+  const item=LESSONS[currentTopicId],u=user(),st=u.topics[item.id]||{read:false,passed:false};
+  const examples=item.examples.map((x,i)=>`<div class="example"><div class="row"><b>${x[0]}</b><button class="btn small" data-toggle="${i}">Yechimni ko‘rish</button></div><div class="big-question">${x[1]}</div><div id="solution-${i}" class="hidden">${x[2].map(s=>`<p class="muted">• ${s}</p>`).join("")}<b class="good">Javob: ${x[3]}</b></div></div>`).join("");
+  const taskOptions=item.boardTasks.map((t,i)=>`<option value="${i}">${i+1}. ${t.q}</option>`).join("");
+  app.innerHTML=`<section class="panel"><span class="eyebrow">LESSON 0${item.number} · ${item.short}</span><h2>${item.title}</h2><p class="muted">${item.summary}</p><h3>Nazariya va asosiy qoidalar</h3>${item.steps.map((x,i)=>`<div class="rule"><b>${i+1}.</b> ${x}</div>`).join("")}<h3>Namunaviy misollar</h3>${examples}
+  <h3>✍️ Interaktiv matematik doska</h3><p class="muted">Misolni doskaga sichqoncha bilan yozing. Javobni pastdagi maydonga klaviatura orqali kiriting.</p>
+  <div class="rule"><label for="boardTask"><b>Yechiladigan misol</b></label><select class="field" id="boardTask">${taskOptions}</select><p class="muted" id="boardHint">${item.boardTasks[0].hint}</p></div>
+  <div class="board-wrap"><canvas id="lessonBoard" width="1100" height="420" aria-label="Qo‘lda yozish doskasi"></canvas></div>
+  <div class="board-tools"><button class="btn small" id="boardClear">🧹 Doskani tozalash</button><button class="btn small" id="boardUndo">↶ Oxirgi chiziqni bekor qilish</button><button class="btn small" id="boardSave">💾 Yechimni saqlash</button></div>
+  <div class="board-answer"><label style="flex:1">Javobingizni klaviatura bilan kiriting<input class="field" id="boardAnswer" placeholder="Masalan: 14 yoki 2² × 3 × 7"></label><button class="btn primary" id="boardCheck">Javobni tekshirish</button></div><p id="boardFeedback" class="note">Doska va javobingiz shu mavzu uchun saqlanishi mumkin.</p>
+  <button class="btn full ${st.read?"":"primary"}" id="readTopic">${st.read?"✓ Nazariya o‘qilgan":"+20 XP · Nazariyani o‘qib bo‘ldim"}</button><button class="btn primary full" id="lessonQuiz">Mavzu testini boshlash</button><button class="btn full" data-action="lessons">← Mavzular ro‘yxatiga</button></section>`;
   document.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>{$("solution-"+b.dataset.toggle).classList.toggle("hidden");b.textContent=$("solution-"+b.dataset.toggle).classList.contains("hidden")?"Yechimni ko‘rish":"Yechimni yashirish"});
-  $("readTopic").onclick=()=>{let t=user().topics[TOPIC.id]??={read:false,passed:false};if(!t.read){t.read=true;xpAdd(20)}topic()};
+  $("readTopic").onclick=()=>{let t=user().topics[item.id]??={read:false,passed:false};if(!t.read){t.read=true;xpAdd(20)}topic(item.id)};
+  $("lessonQuiz").onclick=()=>topicQuiz(item.id);
+  initLessonBoard(item);
+  if(typeof teacherSay==="function")teacherSay(`Hoy, shogird! Bugun ${item.title} mavzusini o‘rganamiz. Doskada sichqoncha bilan yoz, javobni esa klaviaturada kirit!`);
+}
+
+function initLessonBoard(item){
+  const canvas=$("lessonBoard"),ctx=canvas.getContext("2d");
+  let strokes=[],active=null;
+  const saved=user().boardSolutions.find(x=>x.topicId===item.id&&x.taskIndex===0);
+  if(saved&&Array.isArray(saved.strokes))strokes=saved.strokes;
+  if(saved)$("boardAnswer").value=saved.answer||"";
+  function redraw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="#fffef4";ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.strokeStyle="#dce8e0";ctx.lineWidth=1;
+    for(let y=32;y<canvas.height;y+=42){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(canvas.width,y);ctx.stroke()}
+    ctx.strokeStyle="#183c2b";ctx.lineWidth=4;ctx.lineCap="round";ctx.lineJoin="round";
+    strokes.forEach(line=>{if(!line.length)return;ctx.beginPath();ctx.moveTo(line[0].x,line[0].y);line.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));ctx.stroke()});
+    if(active){ctx.beginPath();ctx.moveTo(active[0].x,active[0].y);active.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));ctx.stroke()}
+  }
+  function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
+  canvas.addEventListener("pointerdown",e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);active=[point(e)];redraw()});
+  canvas.addEventListener("pointermove",e=>{if(!active)return;e.preventDefault();const total=strokes.reduce((n,line)=>n+line.length,0);if(active.length<500&&total<1200)active.push(point(e));redraw()});
+  function finish(){if(active){strokes.push(active);active=null;redraw()}}
+  canvas.addEventListener("pointerup",finish);canvas.addEventListener("pointercancel",finish);
+  $("boardTask").onchange=()=>{const index=+$("boardTask").value;$("boardHint").textContent=item.boardTasks[index].hint;const previous=user().boardSolutions.find(x=>x.topicId===item.id&&x.taskIndex===index);strokes=previous&&Array.isArray(previous.strokes)?previous.strokes:[];$("boardAnswer").value=previous?.answer||"";$("boardFeedback").textContent="Yangi topshiriq tanlandi. Doskada ishlashni boshlang.";redraw()};
+  $("boardClear").onclick=()=>{strokes=[];active=null;redraw();const u=user();u.boardSolutions=u.boardSolutions.filter(x=>!(x.topicId===item.id&&x.taskIndex===+$("boardTask").value));save();$("boardFeedback").textContent="Doska tozalandi. Oldingi saqlangan yozuv ham o‘chirildi."};
+  $("boardUndo").onclick=()=>{strokes.pop();redraw();$("boardFeedback").textContent="Oxirgi chiziq bekor qilindi."};
+  $("boardSave").onclick=()=>saveBoardSolution(item,strokes,+$("boardTask").value,$("boardAnswer").value);
+  $("boardCheck").onclick=()=>checkBoardAnswer(item,strokes);
+  redraw();
+}
+
+function saveBoardSolution(item,strokes,taskIndex,answer){
+  const u=user(),entry={topicId:item.id,taskIndex,answer:String(answer||"").trim(),strokes:JSON.parse(JSON.stringify(strokes)),savedAt:new Date().toISOString()};
+  const index=u.boardSolutions.findIndex(x=>x.topicId===item.id&&x.taskIndex===taskIndex);
+  if(index>=0)u.boardSolutions[index]=entry;else u.boardSolutions.unshift(entry);
+  save();const out=$("boardFeedback");if(out)out.textContent="✓ Yechim saqlandi. Google profilingizga ulangan bo‘lsa, Firestore orqali bulutga ham yuboriladi.";
+  if(typeof teacherSay==="function")teacherSay("Barakalla! Yechiming saqlandi. Endi javobni tekshirib ko‘r!");
+}
+function normalizeAnswer(v){return String(v||"").toLowerCase().replace(/[\s,;:×·'’‘]/g,"").replace(/[²]/g,"^2").replace(/[³]/g,"^3").replace(/[−]/g,"-").replace(/[x]/g,"*")}
+function checkBoardAnswer(item,strokes=[]){
+  const index=+$("boardTask").value,task=item.boardTasks[index],given=$("boardAnswer").value.trim();
+  const ok=task.answers.some(a=>normalizeAnswer(a)===normalizeAnswer(given));
+  const out=$("boardFeedback");
+  out.className=ok?"good":"bad";
+  out.textContent=ok?"✓ To‘g‘ri javob! Juda yaxshi ishladingiz.":"Hali to‘g‘ri emas. Maslahat: "+task.hint;
+  if(ok){saveBoardSolution(item,strokes,index,given);if(typeof teacherSay==="function")teacherSay("OHO-OO! To‘g‘ri javob! Doskadagi mehnating samara berdi! 🌟")}
+  else if(typeof teacherSay==="function")teacherSay("Shoshma, shogird! Maslahatni o‘qi, yana bir bor tekshir. Xato qilish ham o‘rganishning bir qismi.");
 }
 
 function evaluate(expr){
@@ -307,16 +433,31 @@ function startQuiz(title,list,callback){
   draw();
 }
 
-function topicQuiz(){
-  startQuiz("1-mavzu · Yakuniy test",Q,(score)=>{
-    let u=user(),pct=Math.round(score/Q.length*100),gain=0;
-    u.best=Math.max(u.best,pct);u.logs.push({p:pct,date:new Date().toLocaleDateString()});
-    let st=u.topics[TOPIC.id]??={read:false,passed:false};
-    if(pct>=60&&!st.passed){st.passed=true;gain=80;xpAdd(gain)}
-    save();showResult(pct+"%",`Natija: ${score}/${Q.length}. ${pct>=60?"Tabriklaymiz! Mavzu yakunlandi.":"O‘tish uchun kamida 60% kerak."} ${gain?"+80 XP":""}`);
-  });
+function topicQuiz(id=currentTopicId){
+  const item=LESSONS[id]||TOPIC;
+  if(item.id===TOPIC.id){
+    startQuiz("1-mavzu · Yakuniy test",Q,(score)=>{
+      let u=user(),pct=Math.round(score/Q.length*100),gain=0;
+      u.best=Math.max(u.best,pct);u.logs.push({p:pct,date:new Date().toLocaleDateString(),topic:item.id});
+      let st=u.topics[item.id]??={read:false,passed:false};
+      if(pct>=60&&!st.passed){st.passed=true;gain=80;xpAdd(gain)}
+      save();showResult(pct+"%",`Natija: ${score}/${Q.length}. ${pct>=60?"Tabriklaymiz! Mavzu yakunlandi.":"O‘tish uchun kamida 60% kerak."} ${gain?"+80 XP":""}`);
+    });return;
+  }
+  const questions=item.id==="bolinish-belgilari"?[
+    ["246 soni 2 ga bo‘linadimi?","ha"],["135 soni 5 ga bo‘linadimi?","ha"],["729 soni 9 ga bo‘linadimi?","ha"],["124 soni 4 ga bo‘linadimi?","ha"],["1 235 soni 2 ga bo‘linadimi?","yo‘q"],["360 soni 10 ga bo‘linadimi?","ha"],["111 soni 3 ga bo‘linadimi?","ha"],["128 soni 8 ga bo‘linadimi?","ha"],["142 soni 6 ga bo‘linadimi?","yo‘q"],["4 572 soni 3 ga bo‘linadimi?","ha"]
+  ]:[
+    ["12 sonining tub ko‘paytuvchilarga ajratilishi?","2*2*3"],["18 sonining tub ko‘paytuvchilarga ajratilishi?","2*3*3"],["20 sonining tub ko‘paytuvchilarga ajratilishi?","2*2*5"],["28 sonining tub ko‘paytuvchilarga ajratilishi?","2*2*7"],["30 sonining tub ko‘paytuvchilarga ajratilishi?","2*3*5"],["36 sonining tub ko‘paytuvchilarga ajratilishi?","2*2*3*3"],["42 sonining tub ko‘paytuvchilarga ajratilishi?","2*3*7"],["50 sonining tub ko‘paytuvchilarga ajratilishi?","2*5*5"],["63 sonining tub ko‘paytuvchilarga ajratilishi?","3*3*7"],["70 sonining tub ko‘paytuvchilarga ajratilishi?","2*5*7"]
+  ];
+  let i=0,score=0;
+  function draw(){
+    const q=questions[i];
+    app.innerHTML=`<section class="panel"><div class="row"><span class="eyebrow">${item.number}-mavzu · ${item.short} TEST</span><span class="pill">${i+1} / ${questions.length}</span></div>${progress(i/questions.length*100)}<div class="big-question" style="font-size:clamp(19px,4vw,28px)">${q[0]}</div><form id="lessonQuizForm"><input class="field" id="lessonQuizAnswer" placeholder="${item.id==="bolinish-belgilari"?"Ha yoki yo‘q":"Masalan: 2 × 2 × 3"}" required><button class="btn primary full">Javobni tekshirish</button></form><p id="lessonQuizFeedback" class="center"></p><button class="btn full" data-action="lessons">Testdan chiqish</button></section>`;
+    $("lessonQuizForm").onsubmit=e=>{e.preventDefault();const given=normalizeAnswer($("lessonQuizAnswer").value),expected=normalizeAnswer(q[1]);const ok=given===expected;if(ok)score++;else user().mistakes.unshift({q:q[0],correct:q[1],given:$("lessonQuizAnswer").value,date:new Date().toLocaleDateString()});save();$("lessonQuizAnswer").disabled=true;const fb=$("lessonQuizFeedback");fb.className="center "+(ok?"good":"bad");fb.textContent=ok?"To‘g‘ri!":`To‘g‘ri javob: ${q[1]}`;const b=e.submitter;b.textContent=i===questions.length-1?"Natijani ko‘rish":"Keyingi savol →";b.onclick=()=>{i++;if(i<questions.length)draw();else finish()}};
+  }
+  function finish(){const pct=Math.round(score/questions.length*100),u=user();u.best=Math.max(u.best,pct);u.logs.push({p:pct,date:new Date().toLocaleDateString(),topic:item.id});let st=u.topics[item.id]??={read:false,passed:false},gain=0;if(pct>=60&&!st.passed){st.passed=true;gain=80;xpAdd(gain)}save();showResult(pct+"%",`${item.title}: ${score}/${questions.length}. ${pct>=60?"Mavzu yakunlandi!":"O‘tish uchun kamida 60% kerak."} ${gain?"+80 XP":""}`)}
+  draw();
 }
-
 function showResult(title,msg){
   app.innerHTML=`<section class="panel center"><span class="eyebrow">RESULT</span><div class="big-question gold">${title}</div><p>${msg}</p><button class="btn primary full" data-action="home">Bosh sahifaga</button><button class="btn full" data-action="mistakes">Xatolarimni ko‘rish</button></section>`;
 }
@@ -459,7 +600,7 @@ function feature(id){
   }
 
   case"achievements":{
-    let checks=[["Birinchi qadam",u.logs.length>=1],["Bilimdon",u.xp>=100],["Ustoz shogirdi",u.topics[TOPIC.id]?.passed],["O‘yinchi",Object.keys(u.games).length>=1],["Marafonchi",u.streak>=3],["Tirishqoq",u.logs.length>=5]];
+    let checks=[["Birinchi qadam",u.logs.length>=1],["Bilimdon",u.xp>=100],["Ustoz shogirdi",Object.values(LESSONS).some(x=>u.topics[x.id]?.passed)],["O‘yinchi",Object.keys(u.games).length>=1],["Marafonchi",u.streak>=3],["Tirishqoq",u.logs.length>=5]];
     app.innerHTML=`<section class="panel"><span class="eyebrow">ACHIEVEMENTS</span><h2>Yutuqlar</h2>${checks.map(c=>`<div class="achievement"><div class="row"><b>${c[1]?"🏆":"🔒"} ${c[0]}</b><span class="pill">${c[1]?"Ochildi":"Hali yopiq"}</span></div></div>`).join("")}</section>`;
     break;
   }
@@ -504,7 +645,7 @@ function feature(id){
     break;
 
   case"videos":
-    app.innerHTML=`<section class="panel"><span class="eyebrow">VIDEO LESSONS</span><h2>Video darslar</h2><p class="muted">Bu bo‘limga o‘qituvchi tanlagan ishonchli videodarslar havolalarini joylashtirish mumkin.</p><div class="rule"><b>Natural sonlar ustida 4 amal</b><p class="muted">Hozircha video manbasi biriktirilmagan.</p></div></section>`;
+    app.innerHTML=`<section class="panel"><span class="eyebrow">VIDEO LESSONS</span><h2>Video darslar</h2><p class="muted">Bu bo‘limga o‘qituvchi tanlagan ishonchli videodarslar havolalarini joylashtirish mumkin.</p><div class="rule"><b>AXIO matematika mavzulari</b><p class="muted">4 amal, bo‘linish belgilari (NBS) va tub ko‘paytuvchilarga ajratish (NBY) bo‘limlari mavjud. Hozircha video manbasi biriktirilmagan.</p></div></section>`;
     break;
 
   case"streak":{
@@ -544,6 +685,9 @@ function feature(id){
 function aiAnswer(q){
   let s=q.toLowerCase();
   if(s.includes("amallar tartib"))return "Amallar tartibi: 1) qavs ichidagi amallar; 2) ko‘paytirish va bo‘lish chapdan o‘ngga; 3) qo‘shish va ayirish chapdan o‘ngga. Masalan, 2 + 3 × 4 = 14.";
+  if(s.includes("bo‘linish")||s.includes("bo'linish")||s.includes("nbs"))return "Bo‘linish belgilari: 2 ga — oxirgi raqam juft; 3 ga — raqamlar yig‘indisi 3 ga bo‘linadi; 4 ga — oxirgi ikki raqam 4 ga bo‘linadi; 5 ga — oxiri 0 yoki 5; 6 ga — 2 va 3 ga ham bo‘linadi; 8 ga — oxirgi uch raqam 8 ga bo‘linadi; 9 ga — raqamlar yig‘indisi 9 ga bo‘linadi; 10 ga — oxiri 0.";
+  if(s.includes("tub ko‘payt")||s.includes("tub ko'payt")||s.includes("nby"))return "Tub ko‘paytuvchilarga ajratishda sonni eng kichik tub son 2 ga bo‘lib boshlang. Bo‘linmasa 3, 5, 7 kabi keyingi tub sonlarni tekshiring. Natija 1 bo‘lguncha davom eting. Masalan: 60 = 2 × 2 × 3 × 5 = 2² × 3 × 5.";
+  if(s.includes("tub son"))return "Tub son 1 dan katta bo‘lib, faqat 1 ga va o‘ziga bo‘linadi. Masalan: 2, 3, 5, 7, 11, 13.";
   try{if(/^[0-9+\-−×:().\s]+$/.test(q)){let ans=evaluate(q);return `Ifoda qiymati: ${ans}. Avval qavslarni, so‘ng ko‘paytirish/bo‘lishni, oxirida qo‘shish/ayirishni bajaring.`}}catch(e){}
   if(s.includes("ildiz"))return "Kvadrat ildiz — kvadrati berilgan songa teng bo‘lgan nomanfiy son. Masalan, √25 = 5, chunki 5×5=25.";
   if(s.includes("foiz"))return "Foiz — sonning yuzdan bir ulushi. Masalan, 200 ning 10 foizi: 200×10:100 = 20.";
@@ -563,11 +707,13 @@ function drawGraph(){
 }
 
 document.addEventListener("click",e=>{
+  const topicButton=e.target.closest("[data-open-topic]");if(topicButton){topic(topicButton.dataset.openTopic);return}
+  const quizButton=e.target.closest("[data-open-quiz]");if(quizButton){topicQuiz(quizButton.dataset.openQuiz);return}
   let b=e.target.closest("[data-action]");if(!b)return;
   let id=b.dataset.action;
   if(id==="lessons")go("lessons");
-  else if(id==="topic")topic();
-  else if(id==="quiz-topic")topicQuiz();
+  else if(id==="topic")topic(currentTopicId);
+  else if(id==="quiz-topic")topicQuiz(currentTopicId);
   else if(id==="home")go("home");
   else if(id==="rank")go("rank");
   else if(id==="profile")go("profile");
@@ -629,12 +775,68 @@ panel.innerHTML=`
 <button class="teacher-close" id="teacherClose">✕</button>
 <h3>🌿 Botqoq ustoz akademiyasi</h3>
 <p>Hoy, shogird! Qayerda yordam kerak?</p>
+<button data-teacher-help="lesson">Mavzuni tushuntir</button>
+<button id="teacherExplainBoard">🧑‍🏫 Tushunmadim — doskada ko‘rsat</button>
+<button data-teacher-help="hint">Maslahat ber</button>
+<button data-teacher-help="board">Doska javobini tekshir</button>
 <button data-teacher-help="order">Amallar tartibi</button>
 <button data-teacher-help="mistake">Xato qildim</button>
 <button data-teacher-help="motivate">Motivatsiya</button>
 <button data-teacher-help="joke">Hazil ayt</button>
-<p id="teacherHelpText" style="margin:12px 0 0;color:#d9ffc3">Biror tugmani tanla!</p>`;
+<div style="display:flex;gap:6px;margin-top:10px"><input id="teacherQuestion" placeholder="Savolingni yoz..." style="min-width:0;flex:1;padding:9px;border-radius:9px;border:1px solid #9cdd79;background:#09271a;color:#fff"><button id="teacherAsk">So‘rash</button></div>
+<p id="teacherHelpText" style="margin:12px 0 0;color:#d9ffc3">Biror tugmani tanla yoki savolingni yoz!</p>`;
 document.body.appendChild(panel);
+
+function buildTeacherExplanation(){
+ const lesson=(typeof LESSONS!=="undefined"?(LESSONS[currentTopicId]||LESSONS["natural-4-amal"]):null);
+ const taskSelect=document.getElementById("boardTask");
+ const task=lesson&&taskSelect?lesson.boardTasks[Number(taskSelect.value)||0]:null;
+ const lines=[];
+ if(lesson){lines.push({text:"MAVZU: "+lesson.title,kind:"heading"});lines.push({text:"Avval qoidani eslab olamiz:",kind:"normal"});
+   (lesson.steps||[]).slice(0,3).forEach((step,i)=>lines.push({text:(i+1)+". "+step,kind:"normal"}));}
+ if(task){lines.push({text:"ENDI MISOL:",kind:"heading"});lines.push({text:task.q,kind:"normal"});
+   const taskIndex=Number(taskSelect.value)||0;
+   const worked={
+    "natural-4-amal": [
+      ["1-qadam: Avval qavsni hisoblaymiz: 8 − 4 = 4.","2-qadam: Ko‘paytirish: 3 × 4 = 12.","3-qadam: Qo‘shish: 2 + 12 = 14.","Javob: 14."],
+      ["1-qadam: Ko‘paytirish va bo‘lishni chapdan o‘ngga bajaramiz.","2-qadam: 91 × 91 = 8281.","3-qadam: 8281 : 91 = 91.","4-qadam: 321 + 91 = 412.","Javob: 412."],
+      ["1-qadam: Ko‘paytirishni qulay guruhlaymiz: 40 × 250 × 700.","2-qadam: 40 × 250 = 10 000.","3-qadam: 10 000 × 700 = 7 000 000.","Javob: 7 000 000."]
+    ],
+    "bolinish-belgilari": [
+      ["1-qadam: Oxirgi raqam 4 — juft son, demak 2 ga bo‘linadi.","2-qadam: Raqamlar yig‘indisi 2 + 3 + 4 = 9.","3-qadam: 9 soni 3 ga ham, 9 ga ham bo‘linadi.","Javob: 2, 3 va 9 ga bo‘linadi."],
+      ["1-qadam: Oxirgi raqam 0 — son 2, 5 va 10 ga bo‘linadi.","2-qadam: Raqamlar yig‘indisi 1 + 2 + 6 + 0 = 9.","3-qadam: 9 soni 3 va 9 ga bo‘linadi.","Javob: 2, 3, 5, 9 va 10."],
+      ["1-qadam: Oxirgi ikki raqam 24.","2-qadam: 24 : 4 = 6, qoldiq yo‘q.","Javob: Ha, 3 124 soni 4 ga bo‘linadi."]
+    ],
+    "tub-kopaytuvchilar": [
+      ["1-qadam: 84 : 2 = 42.","2-qadam: 42 : 2 = 21.","3-qadam: 21 : 3 = 7.","4-qadam: 7 : 7 = 1.","Demak: 84 = 2 × 2 × 3 × 7 = 2² × 3 × 7."],
+      ["1-qadam: 60 : 2 = 30.","2-qadam: 30 : 2 = 15.","3-qadam: 15 : 3 = 5.","4-qadam: 5 : 5 = 1.","Demak: 60 = 2² × 3 × 5."],
+      ["1-qadam: 45 : 3 = 15.","2-qadam: 15 : 3 = 5.","3-qadam: 5 : 5 = 1.","Demak: 45 = 3² × 5."]
+    ]
+   };
+   const steps=worked[currentTopicId]?.[taskIndex];
+   if(steps)steps.forEach((step,i)=>lines.push({text:step,kind:i===steps.length-1?"answer":"normal"}));
+   else lines.push({text:"Maslahat: "+task.hint,kind:"normal"});
+ }else{lines.push({text:"Dars sahifasini ochsang, men aynan tanlangan misolni doskada ko‘rsataman.",kind:"normal"})}
+ lines.push({text:"Endi shu usulni o‘zing ham doskada bajarib ko‘r!",kind:"answer"});
+ return lines;
+}
+let teacherExplainTimer=null;
+function showTeacherBlackboard(){
+ const board=document.getElementById("teacherBlackboard"),paper=document.getElementById("teacherBoardPaper");
+ if(!board||!paper)return;
+ const lines=buildTeacherExplanation();
+ document.getElementById("teacherBoardTitle").textContent="Shoshilmaymiz — birgalikda o‘rganamiz!";
+ paper.innerHTML="";board.classList.remove("hidden");document.body.style.overflow="hidden";
+ if(teacherExplainTimer)clearInterval(teacherExplainTimer);
+ let i=0;
+ const writeNext=()=>{if(i>=lines.length){clearInterval(teacherExplainTimer);teacherExplainTimer=null;document.getElementById("teacherBoardStatus").textContent="Tushuntirish tugadi. Endi misolni o‘zing bajarib ko‘r.";return}
+   const line=lines[i++],el=document.createElement("div");el.className="chalk-line "+(line.kind||"");el.textContent=line.text;paper.appendChild(el);paper.scrollTop=paper.scrollHeight;document.getElementById("teacherBoardStatus").textContent="Botqoq ustoz doskaga yozmoqda…";
+ };
+ writeNext();teacherExplainTimer=setInterval(writeNext,1050);
+ teacherSpeak("Hoy, shogird! Xavotir olma. Hozir doskada bosqichma-bosqich tushuntiraman.");
+}
+function closeTeacherBlackboard(){document.getElementById("teacherBlackboard")?.classList.add("hidden");document.body.style.overflow="";if(teacherExplainTimer){clearInterval(teacherExplainTimer);teacherExplainTimer=null}if("speechSynthesis" in window)window.speechSynthesis.cancel()}
+function replayTeacherExplanation(){showTeacherBlackboard()}
 
 const teacherLines=[
 "Hoy, shogird! Miyang ishlayaptimi yoki ta’tilga chiqib ketdimi? 😂",
@@ -664,10 +866,16 @@ const teacherLines=[
 ];
 
 let teacherLineIndex=0;
+let teacherSpeechEnabled=true;
+function teacherSpeak(message){
+  if(!teacherSpeechEnabled||!("speechSynthesis" in window))return;
+  try{window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(String(message));utterance.lang="uz-UZ";utterance.rate=0.92;utterance.pitch=1.05;window.speechSynthesis.speak(utterance)}catch(e){console.warn("Ovozli o‘qish mavjud emas",e)}
+}
 function teacherSay(message){
   const t=document.getElementById("teacherText");
   if(t)t.textContent=message;
   bubble.classList.remove("hidden");
+  teacherSpeak(message);
 }
 teacher.addEventListener("click",()=>{
   panel.classList.toggle("hidden");
@@ -678,19 +886,33 @@ document.getElementById("teacherMore").addEventListener("click",()=>{
   teacherSay(teacherLines[teacherLineIndex]);
 });
 document.getElementById("teacherClose").addEventListener("click",()=>panel.classList.add("hidden"));
+document.getElementById("teacherAsk").addEventListener("click",()=>{
+  const input=document.getElementById("teacherQuestion"),output=document.getElementById("teacherHelpText");
+  const question=input.value.trim();if(!question){output.textContent="Avval savolingni yoz, shogird!";return}
+  if(/tushunmadim|tushunmayapman|yana tushuntir|doskada/i.test(question)){input.value="";showTeacherBlackboard();return}
+  const answer=typeof aiAnswer==="function"?aiAnswer(question):"Savolingni yana bir bor yozib ko‘r.";
+  output.textContent=answer;teacherSay(answer);input.value="";
+});
+document.getElementById("teacherQuestion").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("teacherAsk").click()});
 
 document.querySelectorAll("[data-teacher-help]").forEach(button=>{
   button.addEventListener("click",()=>{
     const output=document.getElementById("teacherHelpText");
     const type=button.dataset.teacherHelp;
+    const activeLesson=typeof LESSONS!=="undefined"?(LESSONS[currentTopicId]||LESSONS["natural-4-amal"]):null;
+    const task=activeLesson&&document.getElementById("boardTask")?activeLesson.boardTasks[+document.getElementById("boardTask").value]:null;
     const help={
+      lesson:activeLesson?activeLesson.title+": "+activeLesson.steps.join(" "):"Avval mavzular bo‘limidan darsni och, shogird!",
+      hint:task?task.hint:"Mavzuni ochsang, men aynan shu misolga maslahat beraman!",
+      board:"Doska sahifasida javob maydonini to‘ldir, keyin tekshiruv tugmasini bos. Men xatoni tushuntirib beraman.",
       order:"Diqqat, shogird! 1. Avval qavs. 2. Keyin ko‘paytirish va bo‘lish. 3. Oxirida qo‘shish va ayirish. Tartibni buzsang, sonlar bir-biri bilan urishib ketadi! 😂",
-      mistake:"VOOOY! Xato bo‘ldimi?! Hechqisi yo‘q! Xato — o‘rganishning bir qismi. Men ham bir kuni 2+2 ni 5 deb hisoblaganman. Bu sirimiz bo‘lib qolsin! 😂",
-      motivate:"QANI, SHOGIRD! Miyangni uyg‘ot! Sen uddalaysan! Har bir misol seni kuchliroq qiladi. Men esa shu yerda turib, seni olqishlayman. Qo‘llarim qisqa bo‘lsa ham!",
+      mistake:"VOOOY! Xato bo‘ldimi?! Hechqisi yo‘q! Xato — o‘rganishning bir qismi. Maslahatni o‘qi va yana urinib ko‘r!",
+      motivate:"QANI, SHOGIRD! Sen uddalaysan! Har bir misol seni kuchliroq qiladi. Men shu yerda yordam beraman!",
       joke:"Matematik kitob nega shifokorga boribdi? Chunki uning muammolari juda ko‘p ekan! Shifokor esa: «Sizga yechim kerak», debdi! 😂"
     };
-    output.textContent=help[type];
-    teacherSay(help[type]);
+    if(type==="board"&&document.getElementById("boardCheck")){document.getElementById("boardCheck").click();return}
+    output.textContent=help[type]||"Savolingni ber, shogird!";
+    teacherSay(output.textContent);
   });
 });
 
@@ -704,10 +926,36 @@ const feedbackObserver=new MutationObserver(()=>{
   }
 });
 feedbackObserver.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["class"]});
+const boardObserver=new MutationObserver(()=>{
+  const feedback=document.getElementById("boardFeedback");
+  if(!feedback||!feedback.textContent.trim())return;
+  if(feedback.classList.contains("good"))teacherSay("OHO-OO! Doskadagi javobing to‘g‘ri! 🌟");
+  else if(feedback.classList.contains("bad"))teacherSay("Yana bir urinib ko‘r, shogird! Maslahatni o‘qi, men senga ishonaman.");
+});
+boardObserver.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["class"]});
+
+document.getElementById("teacherExplainBoard").addEventListener("click",showTeacherBlackboard);
+document.getElementById("teacherBoardClose").addEventListener("click",closeTeacherBlackboard);
+document.getElementById("teacherBoardClose2").addEventListener("click",closeTeacherBlackboard);
+document.getElementById("teacherBoardReplay").addEventListener("click",replayTeacherExplanation);
+document.getElementById("teacherBoardSpeak").addEventListener("click",()=>{const text=[...document.querySelectorAll("#teacherBoardPaper .chalk-line")].map(x=>x.textContent).join(". ");teacherSpeak(text||"Doskada hali yozuv yo‘q.")});
+document.getElementById("teacherBoardStop").addEventListener("click",()=>{if("speechSynthesis" in window)window.speechSynthesis.cancel()});
 
 setTimeout(()=>{
   if(currentFirebaseUser)teacherSay("HOY, SHOGIRD! 😂 AXIO botqoq akademiyasiga xush kelibsan! Men Botqoq ustozman! Darsga kechikma, bo‘lmasa qurbaqalar sening joyingni egallab olishadi! 🐸");
 },1800);
+</script>
+
+<script>
+/* AXIO PWA: o‘rnatish va offline kesh */
+let axioInstallPrompt=null;
+const installButton=document.getElementById("installAppBtn");
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();axioInstallPrompt=event;if(installButton)installButton.hidden=false});
+if(installButton){installButton.addEventListener("click",async()=>{if(!axioInstallPrompt){alert("Brauzer menyusidan ‘Install AXIO’ yoki ‘Add to Home screen’ bandini tanlang.");return}axioInstallPrompt.prompt();await axioInstallPrompt.userChoice;axioInstallPrompt=null;installButton.hidden=true})}
+window.addEventListener("appinstalled",()=>{if(installButton)installButton.hidden=true;console.info("AXIO ilovasi o‘rnatildi")});
+if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("Service worker ro‘yxatdan o‘tmadi:",err)));
+}
 </script>
 </body>
 </html>
